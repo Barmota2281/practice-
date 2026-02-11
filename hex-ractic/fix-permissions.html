@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Исправление ошибки Firebase Permissions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .error-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #f5576c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .step h2 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #f5576c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .copy-btn:hover {
+            background: #45a049;
+        }
+
+        .copy-btn.copied {
+            background: #2196F3;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-size: 1.1rem;
+            padding: 15px 40px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #155724;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #0c5460;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❌ Ошибка: Missing or insufficient permissions</h1>
+        <div class="error-badge">Требуется настройка правил безопасности</div>
+
+        <div class="info">
+            <strong>Что случилось?</strong><br>
+            Firebase Firestore по умолчанию запрещает любые операции записи. Нужно настроить правила безопасности, чтобы разрешить создание коллекций.
+        </div>
+
+        <!-- Шаг 1 -->
+        <div class="step">
+            <h2>
+                <span class="step-number">1</span>
+                Откройте Firebase Console
+            </h2>
+            <p>Нажмите на кнопку ниже, чтобы открыть страницу настройки правил:</p>
+            <a href="https://console.firebase.google.com/project/hexlet-practic-2/firestore/rules" target="_blank" class="button button-primary">
+                🔗 Открыть Firebase Console
+            </a>
+            <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
+                Или перейдите вручную:<br>
+                Firebase Console → Ваш проект → Firestore Database → Rules
+            </p>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="step">
+            <h2>
+                <span class="step-number">2</span>
+                Выберите правила для разработки
+            </h2>
+
+            <div class="warning">
+                ⚠️ <strong>Важно!</strong> Эти правила разрешают всем читать и писать данные. Используйте только для разработки и тестирования!
+            </div>
+
+            <p><strong>Скопируйте и вставьте эти правила:</strong></p>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyRules(this)">📋 Копировать</button>
+                <pre id="rules-code">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+            </div>
+
+            <div class="info">
+                💡 <strong>Совет:</strong> После разработки замените правила на более строгие с проверкой авторизации.
+            </div>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="step">
+            <h2>
+                <span class="step-number">3</span>
+                Опубликуйте правила
+            </h2>
+            <ul>
+                <li>В редакторе правил Firebase Console удалите старые правила</li>
+                <li>Вставьте скопированные правила</li>
+                <li>Нажмите кнопку <span class="highlight">"Publish"</span> (Опубликовать)</li>
+                <li>Подождите несколько секунд пока правила применятся</li>
+            </ul>
+        </div>
+
+        <!-- Шаг 4 -->
+        <div class="step">
+            <h2>
+                <span class="step-number">4</span>
+                Повторите создание коллекций
+            </h2>
+            <p>После публикации правил вернитесь к странице инициализации:</p>
+            <button onclick="window.location.href='init-firebase.html'" class="button">
+                🔄 Вернуться к инициализации
+            </button>
+            <p style="margin-top: 15px; color: #666;">
+                Или просто обновите предыдущую страницу (F5) и нажмите "Создать коллекции" снова.
+            </p>
+        </div>
+
+        <div class="success">
+            ✅ <strong>После выполнения этих шагов всё заработает!</strong><br>
+            Коллекции будут успешно созданы в вашей базе данных Firebase.
+        </div>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+
+        <h3 style="color: #333; margin-bottom: 15px;">📚 Дополнительная информация</h3>
+
+        <details style="margin: 10px 0;">
+            <summary style="cursor: pointer; font-weight: 500; color: #667eea; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                Как настроить правила для продакшена? (Развернуть)
+            </summary>
+            <div style="padding: 15px; background: #f8f9fa; margin-top: 10px; border-radius: 5px;">
+                <p>Для продакшен версии используйте правила с авторизацией:</p>
+                <div class="code-block" style="margin-top: 10px;">
+                    <button class="copy-btn" onclick="copyProduction(this)">📋 Копировать</button>
+                    <pre id="production-rules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /restaurants/{restaurantId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /tables/{tableId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null &&
+        resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId;
+    }
+
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</pre>
+                </div>
+            </div>
+        </details>
+
+        <details style="margin: 10px 0;">
+            <summary style="cursor: pointer; font-weight: 500; color: #667eea; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                Что означает эта ошибка? (Развернуть)
+            </summary>
+            <div style="padding: 15px; background: #f8f9fa; margin-top: 10px; border-radius: 5px;">
+                <p><strong>Missing or insufficient permissions</strong> - эта ошибка появляется когда:</p>
+                <ul>
+                    <li>Правила безопасности Firestore блокируют операцию</li>
+                    <li>Требуется авторизация, но пользователь не авторизован</li>
+                    <li>У пользователя нет прав на выполнение операции</li>
+                </ul>
+                <p style="margin-top: 10px;">
+                    В нашем случае - правила по умолчанию запрещают все операции записи для неавторизованных пользователей.
+                </p>
+            </div>
+        </details>
+    </div>
+
+    <script>
+        function copyRules(button) {
+            const code = document.getElementById('rules-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '✅ Скопировано!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = '📋 Копировать';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function copyProduction(button) {
+            const code = document.getElementById('production-rules').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '✅ Скопировано!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = '📋 Копировать';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

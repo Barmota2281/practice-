@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инициализация Firebase коллекций</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            color: #555;
+        }
+
+        .button {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .logs {
+            margin-top: 30px;
+        }
+
+        .logs h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .log-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-item {
+            padding: 5px 0;
+            line-height: 1.6;
+        }
+
+        .log-info {
+            color: #4ec9b0;
+        }
+
+        .log-error {
+            color: #f48771;
+        }
+
+        .log-success {
+            color: #89d185;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Система бронирования столиков</h1>
+        <p class="subtitle">Инициализация базы данных Firebase</p>
+
+        <div class="info-box">
+            <h3>📋 Будут созданы следующие коллекции:</h3>
+            <ul>
+                <li>✅ <strong>restaurants</strong> - уже создана</li>
+                <li>🔸 <strong>tables</strong> - столики ресторанов</li>
+                <li>🔸 <strong>bookings</strong> - бронирования</li>
+                <li>🔸 <strong>users</strong> - пользователи</li>
+                <li>🔸 <strong>timeSlots</strong> - временные слоты</li>
+                <li>🔸 <strong>reviews</strong> - отзывы</li>
+                <li>🔸 <strong>notifications</strong> - уведомления</li>
+            </ul>
+        </div>
+
+        <button id="initBtn" class="button" onclick="initializeCollections()">
+            🚀 Создать коллекции
+        </button>
+
+        <div id="message" style="display: none;"></div>
+        <div id="logs" style="display: none;" class="logs">
+            <h3>📝 Логи:</h3>
+            <div id="logContainer" class="log-container"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDWtze7DiaokdcRxko9AO2YmMEF_82ulKc",
+            authDomain: "hexlet-practic-2.firebaseapp.com",
+            projectId: "hexlet-practic-2",
+            storageBucket: "hexlet-practic-2.firebasestorage.app",
+            messagingSenderId: "342593366047",
+            appId: "1:342593366047:web:94bd36c042e2700b690d2a",
+            measurementId: "G-0LB3FPW4V3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function log(message, type = 'info') {
+            const logsDiv = document.getElementById('logs');
+            const logContainer = document.getElementById('logContainer');
+            logsDiv.style.display = 'block';
+
+            const logItem = document.createElement('div');
+            logItem.className = `log-item log-${type}`;
+            logItem.textContent = message;
+            logContainer.appendChild(logItem);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        async function createTablesCollection() {
+            log('🔸 Создание коллекции tables...');
+            const tablesRef = collection(db, 'tables');
+
+            const sampleTables = [
+                { number: 1, capacity: 2, location: 'У окна', isActive: true, minBookingTime: 60, restaurantId: 'restaurant_1' },
+                { number: 2, capacity: 4, location: 'В зале', isActive: true, minBookingTime: 90, restaurantId: 'restaurant_1' },
+                { number: 3, capacity: 6, location: 'На террасе', isActive: true, minBookingTime: 90, restaurantId: 'restaurant_1' },
+                { number: 4, capacity: 2, location: 'В зале', isActive: true, minBookingTime: 60, restaurantId: 'restaurant_1' },
+                { number: 5, capacity: 8, location: 'VIP зал', isActive: true, minBookingTime: 120, restaurantId: 'restaurant_1' }
+            ];
+
+            for (const table of sampleTables) {
+                const docRef = await addDoc(tablesRef, table);
+                log(`  ✅ Столик ${table.number} создан с ID: ${docRef.id}`, 'success');
+            }
+        }
+
+        async function createBookingsCollection() {
+            log('🔸 Создание коллекции bookings...');
+            const bookingsRef = collection(db, 'bookings');
+
+            const sampleBooking = {
+                restaurantId: 'restaurant_1',
+                tableId: 'table_1',
+                userId: 'user_1',
+                guestName: 'Иван Иванов',
+                guestPhone: '+7 999 123-45-67',
+                guestEmail: 'ivan@example.com',
+                date: '2026-02-15',
+                timeSlot: '19:00',
+                duration: 90,
+                numberOfGuests: 4,
+                status: 'confirmed',
+                specialRequests: 'Столик у окна, детский стульчик',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            };
+
+            const docRef = await addDoc(bookingsRef, sampleBooking);
+            log(`  ✅ Бронирование создано с ID: ${docRef.id}`, 'success');
+        }
+
+        async function createUsersCollection() {
+            log('🔸 Создание коллекции users...');
+            const usersRef = collection(db, 'users');
+
+            const sampleUsers = [
+                { email: 'admin@restaurant.com', displayName: 'Администратор', phone: '+7 999 111-11-11', role: 'admin', favoriteRestaurants: [], createdAt: serverTimestamp() },
+                { email: 'manager@restaurant.com', displayName: 'Менеджер', phone: '+7 999 222-22-22', role: 'manager', favoriteRestaurants: [], createdAt: serverTimestamp() },
+                { email: 'customer@example.com', displayName: 'Клиент Тестовый', phone: '+7 999 333-33-33', role: 'customer', favoriteRestaurants: ['restaurant_1'], createdAt: serverTimestamp() }
+            ];
+
+            for (const user of sampleUsers) {
+                const docRef = await addDoc(usersRef, user);
+                log(`  ✅ ${user.displayName} создан с ID: ${docRef.id}`, 'success');
+            }
+        }
+
+        async function createTimeSlotsCollection() {
+            log('🔸 Создание коллекции timeSlots...');
+            const timeSlotsRef = collection(db, 'timeSlots');
+
+            const times = ['12:00', '13:00', '14:00', '15:00', '18:00', '19:00', '20:00', '21:00'];
+            const dates = ['2026-02-15', '2026-02-16', '2026-02-17'];
+
+            let count = 0;
+            for (const date of dates) {
+                for (const time of times) {
+                    await addDoc(timeSlotsRef, {
+                        restaurantId: 'restaurant_1',
+                        tableId: 'table_1',
+                        date: date,
+                        time: time,
+                        available: true,
+                        maxGuests: 4
+                    });
+                    count++;
+                }
+            }
+            log(`  ✅ Создано ${count} временных слотов`, 'success');
+        }
+
+        async function createReviewsCollection() {
+            log('🔸 Создание коллекции reviews...');
+            const reviewsRef = collection(db, 'reviews');
+
+            const sampleReviews = [
+                { restaurantId: 'restaurant_1', userId: 'user_1', bookingId: 'booking_1', rating: 5, comment: 'Отличный ресторан! Прекрасная кухня и обслуживание.', createdAt: serverTimestamp() },
+                { restaurantId: 'restaurant_1', userId: 'user_2', bookingId: 'booking_2', rating: 4, comment: 'Хорошее место, но немного шумно.', createdAt: serverTimestamp() }
+            ];
+
+            for (const review of sampleReviews) {
+                const docRef = await addDoc(reviewsRef, review);
+                log(`  ✅ Отзыв создан с ID: ${docRef.id}`, 'success');
+            }
+        }
+
+        async function createNotificationsCollection() {
+            log('🔸 Создание коллекции notifications...');
+            const notificationsRef = collection(db, 'notifications');
+
+            const sampleNotifications = [
+                { userId: 'user_1', type: 'booking_confirmed', message: 'Ваше бронирование на 15.02.2026 в 19:00 подтверждено', isRead: false, createdAt: serverTimestamp() },
+                { userId: 'user_1', type: 'booking_reminder', message: 'Напоминание: ваше бронирование завтра в 19:00', isRead: false, createdAt: serverTimestamp() }
+            ];
+
+            for (const notification of sampleNotifications) {
+                const docRef = await addDoc(notificationsRef, notification);
+                log(`  ✅ Уведомление создано с ID: ${docRef.id}`, 'success');
+            }
+        }
+
+        window.initializeCollections = async function() {
+            const btn = document.getElementById('initBtn');
+            const messageDiv = document.getElementById('message');
+            const logContainer = document.getElementById('logContainer');
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Создание...';
+            messageDiv.style.display = 'none';
+            logContainer.innerHTML = '';
+
+            try {
+                log('🚀 Начинаем создание коллекций...', 'info');
+                log('');
+
+                await createTablesCollection();
+                log('');
+
+                await createBookingsCollection();
+                log('');
+
+                await createUsersCollection();
+                log('');
+
+                await createTimeSlotsCollection();
+                log('');
+
+                await createReviewsCollection();
+                log('');
+
+                await createNotificationsCollection();
+                log('');
+
+                log('🎉 Все коллекции успешно созданы!', 'success');
+
+                messageDiv.className = 'message success';
+                messageDiv.textContent = 'Все коллекции успешно созданы! 🎉';
+                messageDiv.style.display = 'block';
+            } catch (error) {
+                log(`❌ Ошибка: ${error.message}`, 'error');
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `Ошибка: ${error.message}`;
+                messageDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🚀 Создать коллекции';
+            }
+        };
+    </script>
+</body>
+</html>
