@@ -79,66 +79,66 @@ const clearSearch = () => {
   position: relative;
   display: flex;
   align-items: center;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 2px;
   padding: 0 16px;
-  transition: box-shadow 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .search-input-wrapper:focus-within {
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  border-color: #ff9800;
 }
 
 .search-icon {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin-right: 12px;
-  color: #666;
+  color: #ff9800;
 }
 
 .search-input {
   flex: 1;
   border: none;
   outline: none;
-  padding: 16px 8px;
-  font-size: 1rem;
-  color: #333;
+  padding: 14px 8px;
+  font-size: 0.95rem;
+  color: #eee;
+  font-weight: 400;
+  background: transparent;
 }
 
 .search-input::placeholder {
-  color: #999;
+  color: #666;
 }
 
 .clear-btn {
-  background: #f0f0f0;
+  background: transparent;
   border: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: 24px;
+  height: 24px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #666;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
   font-size: 1rem;
 }
 
 .clear-btn:hover {
-  background: #e0e0e0;
-  color: #333;
+  color: #ff9800;
 }
 
 .search-results {
   margin-top: 12px;
-  background: white;
-  border-radius: 8px;
-  padding: 12px 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 10px 16px;
 }
 
 .results-header {
-  color: #666;
-  font-size: 0.9rem;
+  color: #ff9800;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 </style>

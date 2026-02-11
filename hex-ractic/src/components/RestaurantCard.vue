@@ -69,11 +69,11 @@ const handleImageError = (e) => {
 
 <style scoped>
 .restaurant-card {
-  background: white;
-  border-radius: 12px;
+  background: #1a1a1a;
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  border: 1px solid #333;
+  transition: all 0.2s ease;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -81,8 +81,8 @@ const handleImageError = (e) => {
 }
 
 .restaurant-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-color: #ff9800;
+  box-shadow: 0 4px 20px rgba(255, 152, 0, 0.1);
 }
 
 .card-image {
@@ -90,16 +90,19 @@ const handleImageError = (e) => {
   width: 100%;
   height: 200px;
   overflow: hidden;
+  background: #222;
 }
 
 .card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  opacity: 0.9;
+  transition: all 0.3s ease;
 }
 
 .restaurant-card:hover .card-image img {
+  opacity: 1;
   transform: scale(1.05);
 }
 
@@ -107,49 +110,52 @@ const handleImageError = (e) => {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 6px 12px;
-  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px 10px;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   gap: 4px;
-  font-weight: bold;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+  border: 1px solid #ff9800;
 }
 
 .star {
-  font-size: 16px;
+  font-size: 14px;
+  color: #ff9800;
 }
 
 .rating-value {
-  color: #333;
-  font-size: 14px;
+  color: #fff;
+  font-size: 13px;
 }
 
 .card-content {
-  padding: 16px;
+  padding: 20px;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .restaurant-name {
-  font-size: 1.3rem;
-  color: #333;
-  margin-bottom: 8px;
-  font-weight: 600;
+  font-size: 1.2rem;
+  color: #ff9800;
+  margin-bottom: 6px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .restaurant-address {
-  color: #666;
-  font-size: 0.9rem;
+  color: #888;
+  font-size: 0.85rem;
   margin-bottom: 12px;
+  font-weight: 400;
 }
 
 .restaurant-description {
-  color: #555;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  color: #ccc;
+  font-size: 0.9rem;
+  line-height: 1.6;
   margin-bottom: 16px;
   flex: 1;
 }
@@ -159,6 +165,8 @@ const handleImageError = (e) => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
 }
 
 .tags {
@@ -168,51 +176,57 @@ const handleImageError = (e) => {
 }
 
 .tag {
-  background: #f0f0f0;
-  color: #666;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  background: transparent;
+  color: #888;
+  padding: 2px 0;
+  font-size: 0.75rem;
+  border-bottom: 1px solid #333;
 }
 
 .price-range {
-  color: #4CAF50;
-  font-weight: bold;
-  font-size: 1.1rem;
+  color: #ff9800;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
 }
 
 .card-actions {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .btn-primary, .btn-secondary {
   flex: 1;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 11px 20px;
+  border: 1px solid #ff9800;
+  border-radius: 2px;
+  font-weight: 400;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #ff9800;
+  color: #000;
+  font-weight: 600;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  background: #ffa726;
+  border-color: #ffa726;
 }
 
 .btn-secondary {
-  background: #f0f0f0;
-  color: #333;
+  background: transparent;
+  color: #ddd;
+  border-color: #333;
 }
 
 .btn-secondary:hover {
-  background: #e0e0e0;
+  border-color: #ff9800;
+  color: #ff9800;
 }
 </style>

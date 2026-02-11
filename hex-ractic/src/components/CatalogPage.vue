@@ -289,26 +289,30 @@ watch(() => filters.value.sortBy, () => {
 <style scoped>
 .catalog-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #111; /* Black background */
+  color: #eee;
 }
 
 .page-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #000;
+  color: #ff9800; /* Orange text */
   padding: 60px 20px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 2px solid #ff9800;
 }
 
 .page-header h1 {
   font-size: 2.5rem;
   margin-bottom: 12px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .subtitle {
   font-size: 1.2rem;
   opacity: 0.9;
+  color: #ddd;
 }
 
 .container {
@@ -338,19 +342,19 @@ watch(() => filters.value.sortBy, () => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: white;
+  background: #222;
+  border: 1px solid #ff9800;
   padding: 8px 16px;
-  border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
   margin-bottom: 20px;
   font-size: 0.9rem;
-  color: #4CAF50;
+  color: #ff9800;
 }
 
 .pulse {
   width: 8px;
   height: 8px;
-  background: #4CAF50;
+  background: #ff9800;
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
@@ -367,16 +371,16 @@ watch(() => filters.value.sortBy, () => {
 .loading-state, .empty-state {
   text-align: center;
   padding: 80px 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
 }
 
 .spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid #f0f0f0;
-  border-top: 4px solid #667eea;
+  border: 4px solid #333;
+  border-top: 4px solid #ff9800;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 20px;
@@ -388,7 +392,7 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .loading-state p {
-  color: #666;
+  color: #aaa;
   font-size: 1.1rem;
 }
 
@@ -398,30 +402,31 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .empty-state h3 {
-  color: #333;
+  color: #ff9800;
   font-size: 1.5rem;
   margin-bottom: 12px;
 }
 
 .empty-state p {
-  color: #666;
+  color: #aaa;
   margin-bottom: 24px;
 }
 
 .btn-reset {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #ff9800;
+  color: #000;
   border: none;
   padding: 12px 32px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: background 0.2s ease;
+  text-transform: uppercase;
 }
 
 .btn-reset:hover {
-  transform: translateY(-2px);
+  background: #ffa726;
 }
 
 .restaurants-grid {
@@ -437,11 +442,11 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .btn-load-more {
-  background: white;
-  color: #667eea;
-  border: 2px solid #667eea;
+  background: transparent;
+  color: #ff9800;
+  border: 1px solid #ff9800;
   padding: 14px 48px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -449,12 +454,12 @@ watch(() => filters.value.sortBy, () => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  text-transform: uppercase;
 }
 
 .btn-load-more:hover:not(:disabled) {
-  background: #667eea;
-  color: white;
-  transform: translateY(-2px);
+  background: #ff9800;
+  color: #000;
 }
 
 .btn-load-more:disabled {
@@ -465,8 +470,8 @@ watch(() => filters.value.sortBy, () => {
 .spinner-small {
   width: 16px;
   height: 16px;
-  border: 2px solid #f0f0f0;
-  border-top: 2px solid #667eea;
+  border: 2px solid #333;
+  border-top: 2px solid #ff9800;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   display: inline-block;
@@ -474,12 +479,12 @@ watch(() => filters.value.sortBy, () => {
 
 .results-info {
   text-align: center;
-  color: #666;
+  color: #888;
   font-size: 0.95rem;
   padding: 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
 }
 
 @media (max-width: 1024px) {

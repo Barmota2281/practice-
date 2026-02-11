@@ -162,10 +162,9 @@ const resetFilters = () => {
 
 <style scoped>
 .filters-panel {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 24px 20px;
   position: sticky;
   top: 20px;
 }
@@ -174,60 +173,66 @@ const resetFilters = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 1px solid #333;
 }
 
 .filters-header h3 {
-  color: #333;
-  font-size: 1.2rem;
+  color: #ff9800;
+  font-size: 1rem;
   margin: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .reset-btn {
-  background: #f0f0f0;
-  border: none;
+  background: transparent;
+  border: 1px solid #333;
   padding: 6px 12px;
-  border-radius: 6px;
   cursor: pointer;
-  color: #666;
-  font-size: 0.85rem;
+  color: #888;
+  font-size: 0.8rem;
   transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .reset-btn:hover {
-  background: #e0e0e0;
-  color: #333;
+  border-color: #ff9800;
+  color: #ff9800;
 }
 
 .filter-group {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .filter-label {
   display: block;
-  color: #333;
-  font-weight: 600;
-  margin-bottom: 10px;
-  font-size: 0.95rem;
+  color: #ddd;
+  font-weight: 500;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .filter-select {
   width: 100%;
   padding: 10px 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  color: #333;
-  background: white;
+  border: 1px solid #333;
+  font-size: 0.9rem;
+  color: #eee;
+  background: #222;
   cursor: pointer;
   transition: border-color 0.2s ease;
+  font-weight: 400;
 }
 
 .filter-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #ff9800;
 }
 
 .rating-options, .price-options {
@@ -237,55 +242,63 @@ const resetFilters = () => {
 }
 
 .rating-btn, .price-btn {
-  padding: 8px 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  background: white;
+  padding: 8px 14px;
+  border: 1px solid #333;
+  background: #222;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.9rem;
-  color: #666;
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 400;
 }
 
 .rating-btn:hover, .price-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #ff9800;
+  color: #ff9800;
 }
 
 .rating-btn.active, .price-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-color: #667eea;
-  color: white;
+  background: #ff9800;
+  border-color: #ff9800;
+  color: #000;
 }
 
 .tags-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .tag-checkbox {
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
+  padding: 6px 0;
+  transition: color 0.2s ease;
 }
 
 .tag-checkbox:hover {
-  background: #f8f9fa;
+  color: #ff9800;
 }
 
 .tag-checkbox input {
   margin-right: 10px;
   cursor: pointer;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #333;
+  background: #222;
+  accent-color: #ff9800;
 }
 
 .tag-checkbox span {
-  color: #555;
-  font-size: 0.9rem;
+  color: #888;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.tag-checkbox input:checked + span {
+  color: #ff9800;
+  font-weight: 500;
 }
 </style>
