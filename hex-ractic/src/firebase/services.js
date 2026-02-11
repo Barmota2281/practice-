@@ -273,4 +273,103 @@ export const usersService = {
   },
 
   // Получить пользователя по ID
-  async getById(
+  async getById(userId) {
+    const docRef = doc(db, 'users', userId);
+    const docSnap = await getDoc(docRef);
+    return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } : null;
+  },
+
+  // Обновить пользователя
+  async update(userId, userData) {
+    const docRef = doc(db, 'users', userId);
+    await updateDoc(docRef, userData);
+  },
+
+  // Добавить ресторан в избранное
+  async addFavorite(userId, restaurantId) {
+    const user = await this.getById(userId);
+    if (user && !user.favoriteRestaurants.includes(restaurantId)) {
+      const favorites = [...user.favoriteRestaurants, restaurantId];
+      await this.update(userId, { favoriteRestaurants: favorites });
+    }
+  },
+
+  // Удалить ресторан из избранного
+  async removeFavorite(userId, restaurantId) {
+    const user = await this.getById(userId);
+    if (user) {
+      const favorites = user.favoriteRestaurants.filter(id => id !== restaurantId);
+      await this.update(userId, { favoriteRestaurants: favorites });
+    }
+  }
+};
+
+// ==================== ОТЗЫВЫ ====================
+export const reviewsService = {
+  // Создать отзыв
+  async create(reviewData) {
+    const review = {
+      ...reviewData,
+      createdAt: serverTimestamp()
+    };
+    const docRef = await addDoc(collection(db, 'reviews'), review);
+    return { id: docRef.id, ...review };
+  },
+
+  // Получить отзывы ресторана
+  async getByRestaurant(restaurantId) {
+    const q = query(
+      collection(db, 'reviews'),
+      where('restaurantId', '==', restaurantId),
+      orderBy('createdAt', 'desc')
+    );
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  },
+
+  // Получить средний рейтинг ресторана
+  async getAverageRating(restaurantId) {
+    const reviews = await this.getByRestaurant(restaurantId);
+    if (reviews.length === 0) return 0;
+    const sum = reviews.reduce((acc, review) => acc + review.rating, 0);
+    return sum / reviews.length;
+  }
+};
+
+// ==================== УВЕДОМЛЕНИЯ ====================
+export const notificationsService = {
+  // Создать уведомление
+  async create(notificationData) {
+    const notification = {
+      ...notificationData,
+      isRead: false,
+      createdAt: serverTimestamp()
+    };
+    const docRef = await addDoc(collection(db, 'notifications'), notification);
+    return { id: docRef.id, ...notification };
+  },
+
+  // Получить уведомления пользователя
+  async getByUser(userId) {
+    const q = query(
+      collection(db, 'notifications'),
+      where('userId', '==', userId),
+      orderBy('createdAt', 'desc')
+    );
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  },
+
+  // Пометить как прочитанное
+  async markAsRead(id) {
+    const docRef = doc(db, 'notifications', id);
+    await updateDoc(docRef, { isRead: true });
+  },
+
+  // Пометить все как прочитанные
+  async markAllAsRead(userId) {
+    const notifications = await this.getByUser(userId);
+    const unread = notifications.filter(n => !n.isRead);
+    await Promise.all(unread.map(n => this.markAsRead(n.id)));
+  }
+};

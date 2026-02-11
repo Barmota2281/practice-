@@ -1,3 +1,13 @@
 <script setup>
 import CatalogPage from './components/CatalogPage.vue';
-</scri
+</script>
+
+<template>
+  <CatalogPage />
+</template>
+
+<style scoped>
+
+</style>
+
+
