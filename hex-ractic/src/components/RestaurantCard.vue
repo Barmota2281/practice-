@@ -14,7 +14,7 @@
 
     <div class="card-content">
       <h3 class="restaurant-name">{{ restaurant.name }}</h3>
-      <p class="restaurant-address">📍 {{ restaurant.address }}</p>
+      <p class="restaurant-address">{{ restaurant.address }}</p>
       <p class="restaurant-description">{{ truncatedDescription }}</p>
 
       <div class="card-footer">
@@ -29,16 +29,19 @@
         </div>
 
         <div class="price-range" v-if="restaurant.priceRange">
-          {{ '₽'.repeat(restaurant.priceRange) }}
+          {{ '$'.repeat(restaurant.priceRange) }}
         </div>
       </div>
 
       <div class="card-actions">
         <button class="btn-primary" @click.stop="$emit('book', restaurant)">
-          🍽️ Забронировать
+          Забронировать
         </button>
         <button class="btn-secondary" @click.stop="$emit('details', restaurant)">
           Подробнее
+        </button>
+        <button class="btn-admin" v-if="isAdmin" @click.stop="editRestaurant(restaurant)">
+          ✏️ Редактировать
         </button>
       </div>
     </div>
@@ -52,10 +55,14 @@ const props = defineProps({
   restaurant: {
     type: Object,
     required: true
+  },
+  isAdmin: {
+    type: Boolean,
+    default: false
   }
 });
 
-defineEmits(['click', 'book', 'details']);
+defineEmits(['click', 'book', 'details', 'edit']);
 
 const truncatedDescription = computed(() => {
   const desc = props.restaurant.description || '';
@@ -192,20 +199,31 @@ const handleImageError = (e) => {
 
 .card-actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  margin-top: auto;
 }
 
-.btn-primary, .btn-secondary {
+.btn-admin,
+.btn-primary,
+.btn-secondary {
   flex: 1;
-  padding: 11px 20px;
-  border: 1px solid #ff9800;
-  border-radius: 2px;
-  font-weight: 400;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-align: center;
+}
+
+.btn-admin {
+  background: #9c27b0;
+  color: #fff;
+}
+
+.btn-admin:hover {
+  background: #7b1fa2;
 }
 
 .btn-primary {

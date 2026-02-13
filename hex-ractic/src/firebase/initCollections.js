@@ -1,6 +1,130 @@
 import { db } from './config.js';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
+// Функция для создания тестовых данных для коллекции restaurants
+export async function createRestaurantsCollection() {
+  try {
+    const restaurantsRef = collection(db, 'restaurants');
+
+    const sampleRestaurants = [
+      {
+        name: 'La Piazza',
+        address: 'ул. Ленина, 10',
+        description: 'Уютный итальянский ресторан с традиционной кухней и дровяной печью. Лучшая паста и пицца в городе.',
+        rating: 4.8,
+        priceRange: 2,
+        category: 'italian',
+        tags: ['Пицца', 'Паста', 'Вино', 'Семейный'],
+        images: ['https://placehold.co/600x400/orange/white?text=Italian+Food'],
+        openingHours: {
+          mon: '10:00-23:00',
+          tue: '10:00-23:00',
+          wed: '10:00-23:00',
+          thu: '10:00-23:00',
+          fri: '10:00-00:00',
+          sat: '11:00-00:00',
+          sun: '11:00-23:00'
+        },
+        reviewsCount: 124,
+        createdAt: serverTimestamp()
+      },
+      {
+        name: 'Сакура',
+        address: 'пр. Мира, 45',
+        description: 'Аутентичная японская кухня. Свежие суши, сашими и горячие блюда от шеф-повара из Токио.',
+        rating: 4.5,
+        priceRange: 3,
+        category: 'japanese',
+        tags: ['Суши', 'Роллы', 'Морепродукты', 'Бизнес-ланч'],
+        images: ['https://placehold.co/600x400/red/white?text=Sushi'],
+        openingHours: {
+          mon: '11:00-23:00',
+          tue: '11:00-23:00',
+          wed: '11:00-23:00',
+          thu: '11:00-23:00',
+          fri: '11:00-00:00',
+          sat: '12:00-00:00',
+          sun: '12:00-23:00'
+        },
+        reviewsCount: 89,
+        createdAt: serverTimestamp()
+      },
+      {
+        name: 'Бургер Кингдом',
+        address: 'ул. Гагарина, 101',
+        description: 'Сочные бургеры из мраморной говядины, крафтовое пиво и отличная атмосфера.',
+        rating: 4.2,
+        priceRange: 1,
+        category: 'american',
+        tags: ['Бургеры', 'Крафт', 'Фастфуд', 'С друзьями'],
+        images: ['https://placehold.co/600x400/black/white?text=Burgers'],
+        openingHours: {
+          mon: '10:00-22:00',
+          tue: '10:00-22:00',
+          wed: '10:00-22:00',
+          thu: '10:00-22:00',
+          fri: '10:00-23:00',
+          sat: '11:00-23:00',
+          sun: '11:00-22:00'
+        },
+        reviewsCount: 215,
+        createdAt: serverTimestamp()
+      },
+      {
+        name: 'Матрешка',
+        address: 'пл. Победы, 1',
+        description: 'Традиционная русская кухня в современном исполнении. Борщ, пельмени и блины по старинным рецептам.',
+        rating: 4.7,
+        priceRange: 2,
+        category: 'russian',
+        tags: ['Русская кухня', 'Борщ', 'Пельмени', 'Банкеты'],
+        images: ['https://placehold.co/600x400/green/white?text=Russian+Food'],
+        openingHours: {
+          mon: '12:00-23:00',
+          tue: '12:00-23:00',
+          wed: '12:00-23:00',
+          thu: '12:00-23:00',
+          fri: '12:00-00:00',
+          sat: '12:00-00:00',
+          sun: '12:00-23:00'
+        },
+        reviewsCount: 156,
+        createdAt: serverTimestamp()
+      },
+      {
+        name: 'Золотой Дракон',
+        address: 'ул. Кирова, 15',
+        description: 'Ресторан паназиатской кухни. Острый том-ям, пад-тай и утка по-пекински.',
+        rating: 4.6,
+        priceRange: 2,
+        category: 'asian',
+        tags: ['Паназия', 'Острое', 'Том-ям', 'Экзотика'],
+        images: ['https://placehold.co/600x400/yellow/black?text=Asian+Food'],
+        openingHours: {
+          mon: '11:00-23:00',
+          tue: '11:00-23:00',
+          wed: '11:00-23:00',
+          thu: '11:00-23:00',
+          fri: '11:00-00:00',
+          sat: '12:00-00:00',
+          sun: '12:00-23:00'
+        },
+        reviewsCount: 98,
+        createdAt: serverTimestamp()
+      }
+    ];
+
+    for (const restaurant of sampleRestaurants) {
+      const docRef = await addDoc(restaurantsRef, restaurant);
+      console.log(`Ресторан ${restaurant.name} создан с ID: ${docRef.id}`);
+    }
+
+    console.log('✅ Коллекция restaurants успешно создана!');
+  } catch (error) {
+    console.error('Ошибка при создании коллекции restaurants:', error);
+  }
+}
+
 // Функция для создания тестовых данных для коллекции tables
 export async function createTablesCollection() {
   try {
@@ -232,6 +356,9 @@ export async function createNotificationsCollection() {
 // Главная функция для создания всех коллекций
 export async function initializeAllCollections() {
   console.log('🚀 Начинаем создание коллекций...\n');
+
+  await createRestaurantsCollection();
+  console.log('');
 
   await createTablesCollection();
   console.log('');

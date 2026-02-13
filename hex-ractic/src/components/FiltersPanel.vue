@@ -1,7 +1,7 @@
 <template>
   <div class="filters-panel">
     <div class="filters-header">
-      <h3>🔧 Фильтры</h3>
+      <h3>Фильтры</h3>
       <button
         v-if="hasActiveFilters"
         @click="resetFilters"
@@ -50,7 +50,7 @@
           @click="selectPrice(price)"
           :class="['price-btn', { active: localFilters.priceRange === price }]"
         >
-          {{ '₽'.repeat(price) }}
+          {{ '$'.repeat(price) }}
         </button>
       </div>
     </div>

@@ -1,101 +1,149 @@
 <template>
   <div class="catalog-page">
-    <!-- Header -->
-    <header class="page-header">
+    <!-- Restaurant Details View -->
+    <RestaurantDetails
+      v-if="showDetails && selectedRestaurantId"
+      :restaurantId="selectedRestaurantId"
+      :user="user"
+      @close="closeDetails"
+      @navigate="navigateToRestaurant"
+      @show-auth="showAuthModal = true"
+    />
+
+    <!-- Catalog View -->
+    <template v-else>
+      <!-- Auth Modal -->
+      <AuthModal
+        v-if="showAuthModal"
+        @close="showAuthModal = false"
+        @success="handleAuthSuccess"
+      />
+
+      <!-- Edit Modal -->
+      <RestaurantEditModal
+        v-if="showEditModal"
+        :restaurant="editingRestaurant"
+        @close="showEditModal = false"
+        @success="handleEditSuccess"
+      />
+
+      <!-- Header -->
+      <header class="page-header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo-area">
+              <h1> Каталог ресторанов</h1>
+            </div>
+            <div class="auth-area">
+              <div v-if="user" class="user-info">
+                <span class="user-email">{{ user.email }}</span>
+                <span v-if="isAdmin" class="admin-badge">Админ</span>
+                <button @click="handleLogout" class="btn-auth">Выйти</button>
+              </div>
+              <button v-else @click="showAuthModal = true" class="btn-auth">Войти</button>
+            </div>
+          </div>
+          <p class="subtitle">Найдите идеальное место для вашего следующего визита</p>
+        </div>
+      </header>
+
+      <!-- Main Content -->
       <div class="container">
-        <h1>🍽️ Каталог ресторанов</h1>
-        <p class="subtitle">Найдите идеальное место для вашего следующего визита</p>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <div class="container">
-      <div class="content-wrapper">
-        <!-- Sidebar with Filters -->
-        <aside class="sidebar">
-          <FiltersPanel
-            :filters="filters"
-            @update:filters="handleFiltersChange"
-          />
-        </aside>
-
-        <!-- Main Content Area -->
-        <main class="main-content">
-          <!-- Search Bar -->
-          <SearchBar
-            v-model="searchQuery"
-            :results-count="restaurants.length"
-            :show-results="!!searchQuery"
-            @search="handleSearch"
-          />
-
-          <!-- Real-time indicator -->
-          <div class="realtime-indicator" v-if="isRealtimeEnabled">
-            <span class="pulse"></span>
-            <span>Обновления в реальном времени</span>
-          </div>
-
-          <!-- Loading State -->
-          <div v-if="loading && !restaurants.length" class="loading-state">
-            <div class="spinner"></div>
-            <p>Загрузка ресторанов...</p>
-          </div>
-
-          <!-- Empty State -->
-          <div v-else-if="!loading && !restaurants.length" class="empty-state">
-            <div class="empty-icon">🔍</div>
-            <h3>Ничего не найдено</h3>
-            <p>Попробуйте изменить параметры поиска или фильтры</p>
-            <button @click="resetAll" class="btn-reset">
-              Сбросить все фильтры
-            </button>
-          </div>
-
-          <!-- Restaurants Grid -->
-          <div v-else class="restaurants-grid">
-            <RestaurantCard
-              v-for="restaurant in restaurants"
-              :key="restaurant.id"
-              :restaurant="restaurant"
-              @click="viewRestaurant"
-              @book="bookRestaurant"
-              @details="viewRestaurantDetails"
+        <div class="content-wrapper">
+          <!-- Sidebar with Filters -->
+          <aside class="sidebar">
+            <FiltersPanel
+              :filters="filters"
+              @update:filters="handleFiltersChange"
             />
-          </div>
+          </aside>
 
-          <!-- Load More Button -->
-          <div v-if="hasMore && !searchQuery" class="load-more-section">
-            <button
-              @click="loadMore"
-              :disabled="loading"
-              class="btn-load-more"
-            >
-              <span v-if="loading">
-                <span class="spinner-small"></span>
-                Загрузка...
-              </span>
-              <span v-else>
-                Показать еще
-              </span>
-            </button>
-          </div>
+          <!-- Main Content Area -->
+          <main class="main-content">
+            <!-- Admin Panel -->
+            <div v-if="isAdmin" class="admin-panel">
+              <h3>🔧 Панель администратора</h3>
+              <button @click="openAddRestaurant" class="btn-add-restaurant">
+                ➕ Добавить ресторан
+              </button>
+            </div>
 
-          <!-- Results Count -->
-          <div class="results-info" v-if="restaurants.length">
-            <p>Показано ресторанов: {{ restaurants.length }}</p>
-          </div>
-        </main>
+            <!-- Search Bar -->
+            <SearchBar
+              v-model="searchQuery"
+              :results-count="restaurants.length"
+              :show-results="!!searchQuery"
+              @search="handleSearch"
+            />
+            <!-- Loading State -->
+            <div v-if="loading && !restaurants.length" class="loading-state">
+              <div class="spinner"></div>
+              <p>Загрузка ресторанов...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div v-else-if="!loading && !restaurants.length" class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <h3>Ничего не найдено</h3>
+              <p>Попробуйте изменить параметры поиска или фильтры</p>
+              <button @click="resetAll" class="btn-reset">
+                Сбросить все фильтры
+              </button>
+            </div>
+
+            <!-- Restaurants Grid -->
+            <div v-else class="restaurants-grid">
+              <RestaurantCard
+                v-for="restaurant in restaurants"
+                :key="restaurant.id"
+                :restaurant="restaurant"
+                :isAdmin="isAdmin"
+                @click="viewRestaurant"
+                @book="bookRestaurant"
+                @details="viewRestaurantDetails"
+                @edit="editRestaurant"
+              />
+            </div>
+
+            <!-- Load More Button -->
+            <div v-if="hasMore && !searchQuery" class="load-more-section">
+              <button
+                @click="loadMore"
+                :disabled="loading"
+                class="btn-load-more"
+              >
+                <span v-if="loading">
+                  <span class="spinner-small"></span>
+                  Загрузка...
+                </span>
+                <span v-else>
+                  Показать еще
+                </span>
+              </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-info" v-if="restaurants.length">
+              <p>Показано ресторанов: {{ restaurants.length }}</p>
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+    </template>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../firebase/config';
 import RestaurantCard from './RestaurantCard.vue';
 import SearchBar from './SearchBar.vue';
 import FiltersPanel from './FiltersPanel.vue';
-import { restaurantsService } from '../firebase/services.js';
+import AuthModal from './AuthModal.vue';
+import RestaurantEditModal from './RestaurantEditModal.vue';
+import RestaurantDetails from './RestaurantDetails.vue';
+import { restaurantsService, usersService } from '../firebase/services.js';
 
 // State
 const restaurants = ref([]);
@@ -105,6 +153,22 @@ const hasMore = ref(true);
 const lastDoc = ref(null);
 const isRealtimeEnabled = ref(true);
 let realtimeUnsubscribe = null;
+
+// Auth State
+const user = ref(null);
+const userProfile = ref(null);
+const showAuthModal = ref(false);
+const showEditModal = ref(false);
+const editingRestaurant = ref(null);
+
+// Details view
+const showDetails = ref(false);
+const selectedRestaurantId = ref(null);
+
+// Admin check
+const isAdmin = computed(() => {
+  return userProfile.value?.role === 'admin';
+});
 
 const filters = ref({
   category: '',
@@ -123,12 +187,23 @@ const loadRestaurants = async (append = false) => {
   try {
     const [sortBy, sortOrder] = filters.value.sortBy.split('-');
 
-    const result = await restaurantsService.getAll({
+    console.log('🔍 Загрузка с фильтрами:', {
+      category: filters.value.category,
+      minRating: filters.value.minRating,
+      priceRange: filters.value.priceRange,
+      tags: filters.value.tags,
+      sortBy,
+      sortOrder
+    });
+
+    const result = await restaurantsService.filter(filters.value, {
       limit: 12,
       lastDoc: append ? lastDoc.value : null,
       sortBy: sortBy,
       sortOrder: sortOrder
     });
+
+    console.log('✅ Получено ресторанов:', result.restaurants.length);
 
     if (append) {
       restaurants.value = [...restaurants.value, ...result.restaurants];
@@ -251,24 +326,94 @@ const setupRealtime = () => {
 
 // Event handlers
 const viewRestaurant = (restaurant) => {
-  console.log('View restaurant:', restaurant);
-  // TODO: Navigate to restaurant page
+  selectedRestaurantId.value = restaurant.id;
+  showDetails.value = true;
 };
 
 const bookRestaurant = (restaurant) => {
-  console.log('Book restaurant:', restaurant);
-  // TODO: Open booking modal
+  selectedRestaurantId.value = restaurant.id;
+  showDetails.value = true;
 };
 
 const viewRestaurantDetails = (restaurant) => {
-  console.log('View details:', restaurant);
-  // TODO: Navigate to details page
+  selectedRestaurantId.value = restaurant.id;
+  showDetails.value = true;
+};
+
+const closeDetails = () => {
+  showDetails.value = false;
+  selectedRestaurantId.value = null;
+};
+
+const navigateToRestaurant = (restaurantId) => {
+  selectedRestaurantId.value = restaurantId;
+  showDetails.value = true;
+};
+
+const editRestaurant = (restaurant) => {
+  editingRestaurant.value = restaurant;
+  showEditModal.value = true;
+};
+
+const openAddRestaurant = () => {
+  editingRestaurant.value = null;
+  showEditModal.value = true;
+};
+
+const handleEditSuccess = () => {
+  loadRestaurants();
+};
+
+const handleLogout = async () => {
+  try {
+    await signOut(auth);
+    userProfile.value = null;
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+};
+
+const handleAuthSuccess = async () => {
+  // Reload user profile after successful auth
+  if (user.value) {
+    await loadUserProfile(user.value.uid);
+  }
+};
+
+// Load user profile from Firestore
+const loadUserProfile = async (userId) => {
+  try {
+    const profile = await usersService.getById(userId);
+    userProfile.value = profile;
+  } catch (error) {
+    console.error('Error loading user profile:', error);
+    // Create user profile if it doesn't exist
+    if (user.value) {
+      await usersService.create(userId, {
+        email: user.value.email,
+        displayName: user.value.displayName || user.value.email?.split('@')[0],
+        role: 'customer',
+        favoriteRestaurants: []
+      });
+      await loadUserProfile(userId);
+    }
+  }
 };
 
 // Lifecycle
 onMounted(() => {
   loadRestaurants();
   setupRealtime();
+
+  // Auth state listener
+  onAuthStateChanged(auth, async (currentUser) => {
+    user.value = currentUser;
+    if (currentUser) {
+      await loadUserProfile(currentUser.uid);
+    } else {
+      userProfile.value = null;
+    }
+  });
 });
 
 onUnmounted(() => {
@@ -296,9 +441,58 @@ watch(() => filters.value.sortBy, () => {
 .page-header {
   background: #000;
   color: #ff9800; /* Orange text */
-  padding: 60px 20px;
-  text-align: center;
-  border-bottom: 2px solid #ff9800;
+  padding: 20px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-area {
+  text-align: left;
+}
+
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #eee;
+}
+
+.user-email {
+  font-size: 14px;
+}
+
+.admin-badge {
+  background: #9c27b0;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.btn-auth {
+  background: transparent;
+  border: 1px solid #ff9800;
+  color: #ff9800;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn-auth:hover {
+  background: #ff9800;
+  color: #000;
 }
 
 .page-header h1 {
@@ -485,6 +679,36 @@ watch(() => filters.value.sortBy, () => {
   background: #1a1a1a;
   border: 1px solid #333;
   border-radius: 4px;
+}
+
+.admin-panel {
+  background: #1a1a1a;
+  border: 1px solid #9c27b0;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-panel h3 {
+  color: #9c27b0;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.btn-add-restaurant {
+  background: #9c27b0;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-add-restaurant:hover {
+  background: #7b1fa2;
 }
 
 @media (max-width: 1024px) {

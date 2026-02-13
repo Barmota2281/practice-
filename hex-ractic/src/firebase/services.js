@@ -7,6 +7,7 @@ import {
   doc,
   updateDoc,
   deleteDoc,
+  setDoc,
   query,
   where,
   orderBy,
@@ -20,12 +21,12 @@ import {
 export const restaurantsService = {
   // Получить все рестораны с пагинацией
   async getAll(options = {}) {
-    const { limit = 10, lastDoc = null, sortBy = 'createdAt', sortOrder = 'desc' } = options;
+    const { limit: limitCount = 10, lastDoc = null, sortBy = 'createdAt', sortOrder = 'desc' } = options;
 
     let q = query(
       collection(db, 'restaurants'),
       orderBy(sortBy, sortOrder),
-      limit(limit)
+      limit(limitCount)
     );
 
     if (lastDoc) {
@@ -40,7 +41,7 @@ export const restaurantsService = {
     return {
       restaurants,
       lastDoc: lastVisible,
-      hasMore: querySnapshot.docs.length === limit
+      hasMore: querySnapshot.docs.length === limitCount
     };
   },
 
@@ -53,7 +54,7 @@ export const restaurantsService = {
 
   // Поиск ресторанов по названию или описанию
   async search(searchTerm, options = {}) {
-    const { limit = 10 } = options;
+    const { limit: limitCount = 10 } = options;
     const querySnapshot = await getDocs(collection(db, 'restaurants'));
 
     const searchLower = searchTerm.toLowerCase();
@@ -65,43 +66,104 @@ export const restaurantsService = {
         const addressMatch = restaurant.address?.toLowerCase().includes(searchLower);
         return nameMatch || descMatch || addressMatch;
       })
-      .slice(0, limit);
+      .slice(0, limitCount);
 
     return results;
   },
 
   // Фильтрация ресторанов
   async filter(filters = {}, options = {}) {
-    const { limit = 10, sortBy = 'createdAt', sortOrder = 'desc' } = options;
+    const { limit: limitCount = 10, lastDoc = null, sortBy = 'createdAt', sortOrder = 'desc' } = options;
     const { category, minRating, priceRange, tags } = filters;
 
-    let q = query(collection(db, 'restaurants'));
+    console.log('📊 Services.filter вызван с параметрами:', { category, minRating, priceRange, tags });
 
-    if (category) {
-      q = query(q, where('category', '==', category));
+    // Если есть фильтры, используем клиентскую фильтрацию для большей гибкости
+    const hasFilters = category || minRating || priceRange || (tags && tags.length > 0);
+
+    console.log('🔧 Есть активные фильтры:', hasFilters);
+
+    if (hasFilters) {
+      // Получаем больше документов для фильтрации
+      let q = query(
+        collection(db, 'restaurants'),
+        orderBy(sortBy, sortOrder),
+        limit(limitCount * 3) // Получаем больше для компенсации фильтрации
+      );
+
+      if (lastDoc) {
+        q = query(q, startAfter(lastDoc));
+      }
+
+      const querySnapshot = await getDocs(q);
+      let allRestaurants = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+      console.log('📦 Получено всего документов:', allRestaurants.length);
+
+      // Применяем фильтры на клиентской стороне
+      let filteredRestaurants = allRestaurants;
+
+      if (category) {
+        const beforeCount = filteredRestaurants.length;
+        filteredRestaurants = filteredRestaurants.filter(r => r.category === category);
+        console.log(`🎯 Фильтр по категории "${category}": ${beforeCount} -> ${filteredRestaurants.length}`);
+      }
+
+      if (minRating) {
+        const beforeCount = filteredRestaurants.length;
+        filteredRestaurants = filteredRestaurants.filter(r => (r.rating || 0) >= minRating);
+        console.log(`⭐ Фильтр по рейтингу >= ${minRating}: ${beforeCount} -> ${filteredRestaurants.length}`);
+      }
+
+      if (priceRange) {
+        const beforeCount = filteredRestaurants.length;
+        filteredRestaurants = filteredRestaurants.filter(r => r.priceRange === priceRange);
+        console.log(`💰 Фильтр по цене ${priceRange}: ${beforeCount} -> ${filteredRestaurants.length}`);
+      }
+
+      if (tags && tags.length > 0) {
+        const beforeCount = filteredRestaurants.length;
+        filteredRestaurants = filteredRestaurants.filter(restaurant => {
+          return tags.every(tag => restaurant.tags?.includes(tag));
+        });
+        console.log(`🏷️ Фильтр по тегам [${tags.join(', ')}]: ${beforeCount} -> ${filteredRestaurants.length}`);
+      }
+
+      // Берем нужное количество
+      const restaurants = filteredRestaurants.slice(0, limitCount);
+      const lastVisible = querySnapshot.docs[querySnapshot.docs.length - 1];
+
+      console.log('✅ Возвращаем ресторанов:', restaurants.length);
+
+      return {
+        restaurants,
+        lastDoc: lastVisible,
+        hasMore: filteredRestaurants.length > limitCount
+      };
+    } else {
+      // Без фильтров используем обычный запрос
+      let q = query(
+        collection(db, 'restaurants'),
+        orderBy(sortBy, sortOrder),
+        limit(limitCount)
+      );
+
+      if (lastDoc) {
+        q = query(q, startAfter(lastDoc));
+      }
+
+      const querySnapshot = await getDocs(q);
+      const restaurants = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      const lastVisible = querySnapshot.docs[querySnapshot.docs.length - 1];
+
+      console.log('✅ Без фильтров, возвращаем ресторанов:', restaurants.length);
+
+      return {
+        restaurants,
+        lastDoc: lastVisible,
+        hasMore: querySnapshot.docs.length === limitCount
+      };
     }
-
-    if (minRating) {
-      q = query(q, where('rating', '>=', minRating));
-    }
-
-    if (priceRange) {
-      q = query(q, where('priceRange', '==', priceRange));
-    }
-
-    q = query(q, orderBy(sortBy, sortOrder), limit(limit));
-
-    const querySnapshot = await getDocs(q);
-    let results = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-
-    // Фильтрация по тегам (клиентская сторона)
-    if (tags && tags.length > 0) {
-      results = results.filter(restaurant => {
-        return tags.every(tag => restaurant.tags?.includes(tag));
-      });
-    }
-
-    return results;
   },
 
   // Real-time подписка на изменения
@@ -268,7 +330,7 @@ export const usersService = {
       ...userData,
       createdAt: serverTimestamp()
     };
-    await addDoc(doc(db, 'users', userId), user);
+    await setDoc(doc(db, 'users', userId), user);
     return { id: userId, ...user };
   },
 
@@ -288,8 +350,8 @@ export const usersService = {
   // Добавить ресторан в избранное
   async addFavorite(userId, restaurantId) {
     const user = await this.getById(userId);
-    if (user && !user.favoriteRestaurants.includes(restaurantId)) {
-      const favorites = [...user.favoriteRestaurants, restaurantId];
+    if (user && !user.favoriteRestaurants?.includes(restaurantId)) {
+      const favorites = [...(user.favoriteRestaurants || []), restaurantId];
       await this.update(userId, { favoriteRestaurants: favorites });
     }
   },
@@ -298,7 +360,7 @@ export const usersService = {
   async removeFavorite(userId, restaurantId) {
     const user = await this.getById(userId);
     if (user) {
-      const favorites = user.favoriteRestaurants.filter(id => id !== restaurantId);
+      const favorites = (user.favoriteRestaurants || []).filter(id => id !== restaurantId);
       await this.update(userId, { favoriteRestaurants: favorites });
     }
   }

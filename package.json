@@ -1,5 +1,5 @@
 {
-  "name": "${PROJECT_NAME}",
+  "name": "Hexlet-paractic",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
