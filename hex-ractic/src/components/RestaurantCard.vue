@@ -41,7 +41,7 @@
           Подробнее
         </button>
         <button class="btn-admin" v-if="isAdmin" @click.stop="editRestaurant(restaurant)">
-          ✏️ Редактировать
+           Редактировать
         </button>
       </div>
     </div>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инициализация счетчиков Firebase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #fff;
+    }
+    .container {
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #ff9800;
+    }
+    h1 {
+      color: #ff9800;
+      margin-bottom: 20px;
+    }
+    button {
+      background: #ff9800;
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #ffa726;
+    }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    .log-area {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      margin: 5px 0;
+      padding: 5px;
+      border-left: 3px solid #ff9800;
+      padding-left: 10px;
+    }
+    .success { border-left-color: #4caf50; color: #4caf50; }
+    .error { border-left-color: #f44336; color: #f44336; }
+    .info { border-left-color: #2196f3; color: #2196f3; }
+    .warning { border-left-color: #ff9800; color: #ff9800; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔧 Инициализация счетчиков Firebase</h1>
+    <p>Этот скрипт создаст необходимые счетчики для генерации уникальных ID ресторанов и пользователей.</p>
+
+    <div>
+      <button id="initBtn" onclick="initializeCounters()">Инициализировать счетчики</button>
+      <button onclick="checkCounters()">Проверить счетчики</button>
+      <button onclick="clearLogs()">Очистить лог</button>
+    </div>
+
+    <div class="log-area" id="logArea"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDWtze7DiaokdcRxko9AO2YmMEF_82ulKc",
+      authDomain: "hexlet-practic-2.firebaseapp.com",
+      projectId: "hexlet-practic-2",
+      storageBucket: "hexlet-practic-2.firebasestorage.app",
+      messagingSenderId: "342593366047",
+      appId: "1:342593366047:web:94bd36c042e2700b690d2a",
+      measurementId: "G-0LB3FPW4V3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function addLog(message, type = 'info') {
+      const logArea = document.getElementById('logArea');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      entry.textContent = `[${timestamp}] ${message}`;
+      logArea.appendChild(entry);
+      logArea.scrollTop = logArea.scrollHeight;
+    }
+
+    window.clearLogs = function() {
+      document.getElementById('logArea').innerHTML = '';
+    }
+
+    window.initializeCounters = async function() {
+      const btn = document.getElementById('initBtn');
+      btn.disabled = true;
+
+      try {
+        addLog('🔧 Начинаем инициализацию счетчиков...', 'info');
+
+        // Счетчик ресторанов
+        const restaurantsCounterRef = doc(db, 'counters', 'restaurants');
+        const restaurantsCounterSnap = await getDoc(restaurantsCounterRef);
+
+        if (!restaurantsCounterSnap.exists()) {
+          await setDoc(restaurantsCounterRef, { count: 0 });
+          addLog('✅ Счетчик ресторанов создан (count: 0)', 'success');
+        } else {
+          const count = restaurantsCounterSnap.data().count;
+          addLog(`✓ Счетчик ресторанов уже существует (count: ${count})`, 'warning');
+        }
+
+        // Счетчик пользователей
+        const usersCounterRef = doc(db, 'counters', 'users');
+        const usersCounterSnap = await getDoc(usersCounterRef);
+
+        if (!usersCounterSnap.exists()) {
+          await setDoc(usersCounterRef, { count: 0 });
+          addLog('✅ Счетчик пользователей создан (count: 0)', 'success');
+        } else {
+          const count = usersCounterSnap.data().count;
+          addLog(`✓ Счетчик пользователей уже существует (count: ${count})`, 'warning');
+        }
+
+        addLog('🎉 Инициализация завершена!', 'success');
+      } catch (error) {
+        addLog(`❌ Ошибка: ${error.message}`, 'error');
+        console.error(error);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    window.checkCounters = async function() {
+      try {
+        addLog('🔍 Проверка счетчиков...', 'info');
+
+        // Проверка счетчика ресторанов
+        const restaurantsCounterRef = doc(db, 'counters', 'restaurants');
+        const restaurantsCounterSnap = await getDoc(restaurantsCounterRef);
+
+        if (restaurantsCounterSnap.exists()) {
+          const count = restaurantsCounterSnap.data().count;
+          addLog(`📊 Счетчик ресторанов: ${count} (следующий ID: restaurant_${count + 1})`, 'info');
+        } else {
+          addLog('⚠️ Счетчик ресторанов не найден', 'warning');
+        }
+
+        // Проверка счетчика пользователей
+        const usersCounterRef = doc(db, 'counters', 'users');
+        const usersCounterSnap = await getDoc(usersCounterRef);
+
+        if (usersCounterSnap.exists()) {
+          const count = usersCounterSnap.data().count;
+          addLog(`📊 Счетчик пользователей: ${count} (следующий ID: user_${count + 1})`, 'info');
+        } else {
+          addLog('⚠️ Счетчик пользователей не найден', 'warning');
+        }
+      } catch (error) {
+        addLog(`❌ Ошибка: ${error.message}`, 'error');
+        console.error(error);
+      }
+    }
+
+    // Автоматическая проверка при загрузке
+    window.addEventListener('load', () => {
+      addLog('🚀 Страница загружена', 'info');
+      checkCounters();
+    });
+  </script>
+</body>
+</html>

@@ -589,14 +589,12 @@ const handleImageError = (e) => {
   e.target.src = 'https://via.placeholder.com/800x400?text=Ресторан';
 };
 
-// Real-time updates
 let availabilityInterval;
 onMounted(() => {
   loadRestaurantDetails();
 
-  // Simulate real-time availability updates every 30 seconds
   availabilityInterval = setInterval(() => {
-    if (Math.random() > 0.7) { // 30% chance of update
+    if (Math.random() > 0.7) {
       checkAvailability();
     }
   }, 30000);

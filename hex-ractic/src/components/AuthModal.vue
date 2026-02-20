@@ -56,6 +56,7 @@ import {
   signInWithEmailAndPassword
 } from 'firebase/auth';
 import { auth } from '../firebase/config';
+import { usersService } from '../firebase/services';
 
 const emit = defineEmits(['close', 'success']);
 
@@ -78,7 +79,15 @@ const handleSubmit = async () => {
     if (isLogin.value) {
       await signInWithEmailAndPassword(auth, email.value, password.value);
     } else {
-      await createUserWithEmailAndPassword(auth, email.value, password.value);
+      const userCredential = await createUserWithEmailAndPassword(auth, email.value, password.value);
+
+      await usersService.createWithAuthId(userCredential.user.uid, {
+        email: email.value,
+        role: 'user',
+        favoriteRestaurants: []
+      });
+
+      console.log('✅ Пользователь создан с уникальным ID');
     }
     emit('success');
     emit('close');

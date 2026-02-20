@@ -55,7 +55,6 @@ watch(() => props.modelValue, (newVal) => {
 const handleSearch = () => {
   emit('update:modelValue', searchQuery.value);
 
-  // Debounce поиска
   clearTimeout(searchTimeout);
   searchTimeout = setTimeout(() => {
     emit('search', searchQuery.value);

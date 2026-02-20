@@ -149,7 +149,6 @@ const handleSubmit = async () => {
   error.value = '';
 
   try {
-    // Подготовка данных
     const restaurantData = {
       ...form.value,
       tags: tagsInput.value.split(',').map(t => t.trim()).filter(t => t),
