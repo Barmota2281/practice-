@@ -17,9 +17,33 @@ import {
   serverTimestamp
 } from 'firebase/firestore';
 
-// ==================== РЕСТОРАНЫ ====================
+async function generateRestaurantId() {
+  const countersRef = doc(db, 'counters', 'restaurants');
+  const counterSnap = await getDoc(countersRef);
+
+  let nextId = 1;
+  if (counterSnap.exists()) {
+    nextId = (counterSnap.data().count || 0) + 1;
+  }
+
+  await setDoc(countersRef, { count: nextId });
+  return `restaurant_${nextId}`;
+}
+
+async function generateUserId() {
+  const countersRef = doc(db, 'counters', 'users');
+  const counterSnap = await getDoc(countersRef);
+
+  let nextId = 1;
+  if (counterSnap.exists()) {
+    nextId = (counterSnap.data().count || 0) + 1;
+  }
+
+  await setDoc(countersRef, { count: nextId });
+  return `user_${nextId}`;
+}
+
 export const restaurantsService = {
-  // Получить все рестораны с пагинацией
   async getAll(options = {}) {
     const { limit: limitCount = 10, lastDoc = null, sortBy = 'createdAt', sortOrder = 'desc' } = options;
 
@@ -30,7 +54,6 @@ export const restaurantsService = {
     );
 
     if (lastDoc) {
-      const { startAfter } = await import('firebase/firestore');
       q = query(q, startAfter(lastDoc));
     }
 
@@ -45,14 +68,12 @@ export const restaurantsService = {
     };
   },
 
-  // Получить ресторан по ID
   async getById(id) {
     const docRef = doc(db, 'restaurants', id);
     const docSnap = await getDoc(docRef);
     return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } : null;
   },
 
-  // Поиск ресторанов по названию или описанию
   async search(searchTerm, options = {}) {
     const { limit: limitCount = 10 } = options;
     const querySnapshot = await getDocs(collection(db, 'restaurants'));
@@ -71,24 +92,21 @@ export const restaurantsService = {
     return results;
   },
 
-  // Фильтрация ресторанов
   async filter(filters = {}, options = {}) {
     const { limit: limitCount = 10, lastDoc = null, sortBy = 'createdAt', sortOrder = 'desc' } = options;
     const { category, minRating, priceRange, tags } = filters;
 
-    console.log('📊 Services.filter вызван с параметрами:', { category, minRating, priceRange, tags });
+    console.log('Services.filter вызван с параметрами:', { category, minRating, priceRange, tags });
 
-    // Если есть фильтры, используем клиентскую фильтрацию для большей гибкости
     const hasFilters = category || minRating || priceRange || (tags && tags.length > 0);
 
-    console.log('🔧 Есть активные фильтры:', hasFilters);
+    console.log('Есть активные фильтры:', hasFilters);
 
     if (hasFilters) {
-      // Получаем больше документов для фильтрации
       let q = query(
         collection(db, 'restaurants'),
         orderBy(sortBy, sortOrder),
-        limit(limitCount * 3) // Получаем больше для компенсации фильтрации
+        limit(limitCount * 3)
       );
 
       if (lastDoc) {
@@ -98,27 +116,26 @@ export const restaurantsService = {
       const querySnapshot = await getDocs(q);
       let allRestaurants = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
-      console.log('📦 Получено всего документов:', allRestaurants.length);
+      console.log('Получено всего документов:', allRestaurants.length);
 
-      // Применяем фильтры на клиентской стороне
       let filteredRestaurants = allRestaurants;
 
       if (category) {
         const beforeCount = filteredRestaurants.length;
         filteredRestaurants = filteredRestaurants.filter(r => r.category === category);
-        console.log(`🎯 Фильтр по категории "${category}": ${beforeCount} -> ${filteredRestaurants.length}`);
+        console.log(`Фильтр по категории "${category}": ${beforeCount} -> ${filteredRestaurants.length}`);
       }
 
       if (minRating) {
         const beforeCount = filteredRestaurants.length;
         filteredRestaurants = filteredRestaurants.filter(r => (r.rating || 0) >= minRating);
-        console.log(`⭐ Фильтр по рейтингу >= ${minRating}: ${beforeCount} -> ${filteredRestaurants.length}`);
+        console.log(`Фильтр по рейтингу >= ${minRating}: ${beforeCount} -> ${filteredRestaurants.length}`);
       }
 
       if (priceRange) {
         const beforeCount = filteredRestaurants.length;
         filteredRestaurants = filteredRestaurants.filter(r => r.priceRange === priceRange);
-        console.log(`💰 Фильтр по цене ${priceRange}: ${beforeCount} -> ${filteredRestaurants.length}`);
+        console.log(`Фильтр по цене ${priceRange}: ${beforeCount} -> ${filteredRestaurants.length}`);
       }
 
       if (tags && tags.length > 0) {
@@ -126,14 +143,13 @@ export const restaurantsService = {
         filteredRestaurants = filteredRestaurants.filter(restaurant => {
           return tags.every(tag => restaurant.tags?.includes(tag));
         });
-        console.log(`🏷️ Фильтр по тегам [${tags.join(', ')}]: ${beforeCount} -> ${filteredRestaurants.length}`);
+        console.log(`Фильтр по тегам [${tags.join(', ')}]: ${beforeCount} -> ${filteredRestaurants.length}`);
       }
 
-      // Берем нужное количество
       const restaurants = filteredRestaurants.slice(0, limitCount);
       const lastVisible = querySnapshot.docs[querySnapshot.docs.length - 1];
 
-      console.log('✅ Возвращаем ресторанов:', restaurants.length);
+      console.log('Возвращаем ресторанов:', restaurants.length);
 
       return {
         restaurants,
@@ -141,7 +157,6 @@ export const restaurantsService = {
         hasMore: filteredRestaurants.length > limitCount
       };
     } else {
-      // Без фильтров используем обычный запрос
       let q = query(
         collection(db, 'restaurants'),
         orderBy(sortBy, sortOrder),
@@ -156,7 +171,7 @@ export const restaurantsService = {
       const restaurants = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       const lastVisible = querySnapshot.docs[querySnapshot.docs.length - 1];
 
-      console.log('✅ Без фильтров, возвращаем ресторанов:', restaurants.length);
+      console.log('Без фильтров, возвращаем ресторанов:', restaurants.length);
 
       return {
         restaurants,
@@ -166,7 +181,6 @@ export const restaurantsService = {
     }
   },
 
-  // Real-time подписка на изменения
   subscribeToChanges(callback) {
     const q = query(collection(db, 'restaurants'), orderBy('createdAt', 'desc'));
 
@@ -176,20 +190,20 @@ export const restaurantsService = {
     });
   },
 
-  // Создать ресторан
   async create(restaurantData) {
+    const customId = await generateRestaurantId();
     const restaurant = {
       ...restaurantData,
+      customId,
       rating: 0,
       reviewsCount: 0,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     };
-    const docRef = await addDoc(collection(db, 'restaurants'), restaurant);
-    return { id: docRef.id, ...restaurant };
+    await setDoc(doc(db, 'restaurants', customId), restaurant);
+    return { id: customId, ...restaurant };
   },
 
-  // Обновить ресторан
   async update(id, restaurantData) {
     const docRef = doc(db, 'restaurants', id);
     await updateDoc(docRef, {
@@ -200,9 +214,7 @@ export const restaurantsService = {
   }
 };
 
-// ==================== СТОЛИКИ ====================
 export const tablesService = {
-  // Получить все столики ресторана
   async getByRestaurant(restaurantId) {
     const q = query(
       collection(db, 'tables'),
@@ -213,7 +225,6 @@ export const tablesService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Получить столики по вместимости
   async getByCapacity(restaurantId, minCapacity) {
     const q = query(
       collection(db, 'tables'),
@@ -225,13 +236,11 @@ export const tablesService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Создать столик
   async create(tableData) {
     const docRef = await addDoc(collection(db, 'tables'), tableData);
     return { id: docRef.id, ...tableData };
   },
 
-  // Обновить столик
   async update(id, tableData) {
     const docRef = doc(db, 'tables', id);
     await updateDoc(docRef, tableData);
@@ -239,9 +248,7 @@ export const tablesService = {
   }
 };
 
-// ==================== БРОНИРОВАНИЯ ====================
 export const bookingsService = {
-  // Создать бронирование
   async create(bookingData) {
     const booking = {
       ...bookingData,
@@ -253,7 +260,6 @@ export const bookingsService = {
     return { id: docRef.id, ...booking };
   },
 
-  // Получить бронирования пользователя
   async getByUser(userId) {
     const q = query(
       collection(db, 'bookings'),
@@ -264,7 +270,6 @@ export const bookingsService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Получить бронирования ресторана по дате
   async getByRestaurantAndDate(restaurantId, date) {
     const q = query(
       collection(db, 'bookings'),
@@ -276,7 +281,6 @@ export const bookingsService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Обновить статус бронирования
   async updateStatus(id, status) {
     const docRef = doc(db, 'bookings', id);
     await updateDoc(docRef, {
@@ -285,25 +289,20 @@ export const bookingsService = {
     });
   },
 
-  // Отменить бронирование
   async cancel(id) {
     await this.updateStatus(id, 'cancelled');
   },
 
-  // Подтвердить бронирование
   async confirm(id) {
     await this.updateStatus(id, 'confirmed');
   },
 
-  // Удалить бронирование
   async delete(id) {
     await deleteDoc(doc(db, 'bookings', id));
   }
 };
 
-// ==================== ВРЕМЕННЫЕ СЛОТЫ ====================
 export const timeSlotsService = {
-  // Получить доступные слоты
   async getAvailable(restaurantId, date) {
     const q = query(
       collection(db, 'timeSlots'),
@@ -315,39 +314,56 @@ export const timeSlotsService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Обновить доступность слота
   async updateAvailability(id, available) {
     const docRef = doc(db, 'timeSlots', id);
     await updateDoc(docRef, { available });
   }
 };
 
-// ==================== ПОЛЬЗОВАТЕЛИ ====================
 export const usersService = {
-  // Создать пользователя
-  async create(userId, userData) {
+  async create(userData) {
+    const customId = await generateUserId();
     const user = {
       ...userData,
+      customId, // Добавляем кастомный ID в данные
       createdAt: serverTimestamp()
     };
-    await setDoc(doc(db, 'users', userId), user);
-    return { id: userId, ...user };
+    await setDoc(doc(db, 'users', customId), user);
+    return { id: customId, ...user };
   },
 
-  // Получить пользователя по ID
+  async createWithAuthId(authId, userData) {
+    const customId = await generateUserId();
+    const user = {
+      ...userData,
+      customId, // Кастомный ID (user_1, user_2, etc)
+      authId,   // Firebase Auth UID для привязки
+      createdAt: serverTimestamp()
+    };
+    await setDoc(doc(db, 'users', customId), user);
+
+    await setDoc(doc(db, 'userAuthMap', authId), { customId });
+
+    return { id: customId, ...user };
+  },
+
+  async getCustomIdByAuthId(authId) {
+    const docRef = doc(db, 'userAuthMap', authId);
+    const docSnap = await getDoc(docRef);
+    return docSnap.exists() ? docSnap.data().customId : null;
+  },
+
   async getById(userId) {
     const docRef = doc(db, 'users', userId);
     const docSnap = await getDoc(docRef);
     return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } : null;
   },
 
-  // Обновить пользователя
   async update(userId, userData) {
     const docRef = doc(db, 'users', userId);
     await updateDoc(docRef, userData);
   },
 
-  // Добавить ресторан в избранное
   async addFavorite(userId, restaurantId) {
     const user = await this.getById(userId);
     if (user && !user.favoriteRestaurants?.includes(restaurantId)) {
@@ -356,8 +372,7 @@ export const usersService = {
     }
   },
 
-  // Удалить ресторан из избранного
-  async removeFavorite(userId, restaurantId) {
+    async removeFavorite(userId, restaurantId) {
     const user = await this.getById(userId);
     if (user) {
       const favorites = (user.favoriteRestaurants || []).filter(id => id !== restaurantId);
@@ -366,9 +381,7 @@ export const usersService = {
   }
 };
 
-// ==================== ОТЗЫВЫ ====================
 export const reviewsService = {
-  // Создать отзыв
   async create(reviewData) {
     const review = {
       ...reviewData,
@@ -378,7 +391,6 @@ export const reviewsService = {
     return { id: docRef.id, ...review };
   },
 
-  // Получить отзывы ресторана
   async getByRestaurant(restaurantId) {
     const q = query(
       collection(db, 'reviews'),
@@ -389,7 +401,6 @@ export const reviewsService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Получить средний рейтинг ресторана
   async getAverageRating(restaurantId) {
     const reviews = await this.getByRestaurant(restaurantId);
     if (reviews.length === 0) return 0;
@@ -398,9 +409,7 @@ export const reviewsService = {
   }
 };
 
-// ==================== УВЕДОМЛЕНИЯ ====================
 export const notificationsService = {
-  // Создать уведомление
   async create(notificationData) {
     const notification = {
       ...notificationData,
@@ -411,7 +420,6 @@ export const notificationsService = {
     return { id: docRef.id, ...notification };
   },
 
-  // Получить уведомления пользователя
   async getByUser(userId) {
     const q = query(
       collection(db, 'notifications'),
@@ -422,13 +430,11 @@ export const notificationsService = {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   },
 
-  // Пометить как прочитанное
   async markAsRead(id) {
     const docRef = doc(db, 'notifications', id);
     await updateDoc(docRef, { isRead: true });
   },
 
-  // Пометить все как прочитанные
   async markAllAsRead(userId) {
     const notifications = await this.getByUser(userId);
     const unread = notifications.filter(n => !n.isRead);
