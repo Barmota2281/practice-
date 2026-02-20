@@ -28,6 +28,13 @@
       @view-restaurant="viewRestaurantFromProfile"
     />
 
+    <!-- Admin Panel View -->
+    <AdminPanel
+      v-else-if="showAdmin && isAdmin"
+      :user="user"
+      @close="showAdmin = false"
+    />
+
     <!-- Catalog View -->
     <template v-else>
       <!-- Auth Modal -->
@@ -56,6 +63,7 @@
               <div v-if="user" class="user-info">
                 <span class="user-email">{{ user.email }}</span>
                 <span v-if="isAdmin" class="admin-badge">Админ</span>
+                <button v-if="isAdmin" @click="showAdmin = true" class="btn-auth btn-admin">Админ-панель</button>
                 <button @click="showBookings = true" class="btn-auth btn-bookings">Бронирования</button>
                 <button @click="showProfile = true" class="btn-auth btn-profile">Личный кабинет</button>
                 <button @click="handleLogout" class="btn-auth">Выйти</button>
@@ -165,6 +173,7 @@ import RestaurantEditModal from './RestaurantEditModal.vue';
 import RestaurantDetails from './RestaurantDetails.vue';
 import UserProfile from './UserProfile.vue';
 import BookingsPage from './BookingsPage.vue';
+import AdminPanel from './AdminPanel.vue';
 import { restaurantsService, usersService } from '../firebase/services.js';
 
 const restaurants = ref([]);
@@ -185,6 +194,7 @@ const showDetails = ref(false);
 const selectedRestaurantId = ref(null);
 const showProfile = ref(false);
 const showBookings = ref(false);
+const showAdmin = ref(false);
 
 const isAdmin = computed(() => {
   return userProfile.value?.role === 'admin';
@@ -527,6 +537,18 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .btn-bookings:hover {
+  background: #ff9800;
+  color: #000;
+}
+
+.btn-admin {
+  background: #111;
+  border-color: #ff9800;
+  color: #ff9800;
+  font-weight: 700;
+}
+
+.btn-admin:hover {
   background: #ff9800;
   color: #000;
 }
