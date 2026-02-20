@@ -10,6 +10,24 @@
       @show-auth="showAuthModal = true"
     />
 
+    <!-- User Profile View -->
+    <UserProfile
+      v-else-if="showProfile && user"
+      :user="user"
+      :userProfile="userProfile"
+      @close="showProfile = false"
+      @view-restaurant="viewRestaurantFromProfile"
+      @profile-updated="handleProfileUpdated"
+    />
+
+    <!-- Bookings Page View -->
+    <BookingsPage
+      v-else-if="showBookings && user"
+      :user="user"
+      @close="showBookings = false"
+      @view-restaurant="viewRestaurantFromProfile"
+    />
+
     <!-- Catalog View -->
     <template v-else>
       <!-- Auth Modal -->
@@ -38,6 +56,8 @@
               <div v-if="user" class="user-info">
                 <span class="user-email">{{ user.email }}</span>
                 <span v-if="isAdmin" class="admin-badge">Админ</span>
+                <button @click="showBookings = true" class="btn-auth btn-bookings">Бронирования</button>
+                <button @click="showProfile = true" class="btn-auth btn-profile">Личный кабинет</button>
                 <button @click="handleLogout" class="btn-auth">Выйти</button>
               </div>
               <button v-else @click="showAuthModal = true" class="btn-auth">Войти</button>
@@ -62,9 +82,9 @@
           <main class="main-content">
             <!-- Admin Panel -->
             <div v-if="isAdmin" class="admin-panel">
-              <h3>🔧 Панель администратора</h3>
+              <h3>Панель администратора</h3>
               <button @click="openAddRestaurant" class="btn-add-restaurant">
-                ➕ Добавить ресторан
+                Добавить ресторан
               </button>
             </div>
 
@@ -83,7 +103,7 @@
 
             <!-- Empty State -->
             <div v-else-if="!loading && !restaurants.length" class="empty-state">
-              <div class="empty-icon">🔍</div>
+              <div class="empty-icon"></div>
               <h3>Ничего не найдено</h3>
               <p>Попробуйте изменить параметры поиска или фильтры</p>
               <button @click="resetAll" class="btn-reset">
@@ -143,9 +163,10 @@ import FiltersPanel from './FiltersPanel.vue';
 import AuthModal from './AuthModal.vue';
 import RestaurantEditModal from './RestaurantEditModal.vue';
 import RestaurantDetails from './RestaurantDetails.vue';
+import UserProfile from './UserProfile.vue';
+import BookingsPage from './BookingsPage.vue';
 import { restaurantsService, usersService } from '../firebase/services.js';
 
-// State
 const restaurants = ref([]);
 const loading = ref(false);
 const searchQuery = ref('');
@@ -154,18 +175,17 @@ const lastDoc = ref(null);
 const isRealtimeEnabled = ref(true);
 let realtimeUnsubscribe = null;
 
-// Auth State
 const user = ref(null);
 const userProfile = ref(null);
 const showAuthModal = ref(false);
 const showEditModal = ref(false);
 const editingRestaurant = ref(null);
 
-// Details view
 const showDetails = ref(false);
 const selectedRestaurantId = ref(null);
+const showProfile = ref(false);
+const showBookings = ref(false);
 
-// Admin check
 const isAdmin = computed(() => {
   return userProfile.value?.role === 'admin';
 });
@@ -178,7 +198,6 @@ const filters = ref({
   sortBy: 'createdAt-desc'
 });
 
-// Load initial restaurants
 const loadRestaurants = async (append = false) => {
   if (loading.value) return;
 
@@ -187,7 +206,7 @@ const loadRestaurants = async (append = false) => {
   try {
     const [sortBy, sortOrder] = filters.value.sortBy.split('-');
 
-    console.log('🔍 Загрузка с фильтрами:', {
+    console.log('Загрузка с фильтрами:', {
       category: filters.value.category,
       minRating: filters.value.minRating,
       priceRange: filters.value.priceRange,
@@ -203,7 +222,7 @@ const loadRestaurants = async (append = false) => {
       sortOrder: sortOrder
     });
 
-    console.log('✅ Получено ресторанов:', result.restaurants.length);
+    console.log('Получено ресторанов:', result.restaurants.length);
 
     if (append) {
       restaurants.value = [...restaurants.value, ...result.restaurants];
@@ -220,12 +239,10 @@ const loadRestaurants = async (append = false) => {
   }
 };
 
-// Load more restaurants (pagination)
 const loadMore = () => {
   loadRestaurants(true);
 };
 
-// Handle search
 const handleSearch = async (query) => {
   if (!query.trim()) {
     loadRestaurants();
@@ -245,21 +262,17 @@ const handleSearch = async (query) => {
   }
 };
 
-// Handle filters change
 const handleFiltersChange = async (newFilters) => {
   filters.value = newFilters;
   lastDoc.value = null;
 
   if (searchQuery.value) {
-    // Если активен поиск, применяем фильтры локально
     handleSearch(searchQuery.value);
   } else {
-    // Иначе загружаем с сервера
     loadRestaurants();
   }
 };
 
-// Apply filters locally (for search results)
 const applyFiltersLocally = (items) => {
   let filtered = [...items];
 
@@ -281,7 +294,6 @@ const applyFiltersLocally = (items) => {
     });
   }
 
-  // Apply sorting
   const [sortBy, sortOrder] = filters.value.sortBy.split('-');
   filtered.sort((a, b) => {
     const aVal = a[sortBy] || '';
@@ -297,7 +309,6 @@ const applyFiltersLocally = (items) => {
   return filtered;
 };
 
-// Reset all filters and search
 const resetAll = () => {
   searchQuery.value = '';
   filters.value = {
@@ -310,7 +321,6 @@ const resetAll = () => {
   loadRestaurants();
 };
 
-// Setup real-time updates
 const setupRealtime = () => {
   if (realtimeUnsubscribe) {
     realtimeUnsubscribe();
@@ -318,13 +328,11 @@ const setupRealtime = () => {
 
   realtimeUnsubscribe = restaurantsService.subscribeToChanges((updatedRestaurants) => {
     if (!searchQuery.value) {
-      // Обновляем только если нет активного поиска
       restaurants.value = updatedRestaurants.slice(0, restaurants.value.length || 12);
     }
   });
 };
 
-// Event handlers
 const viewRestaurant = (restaurant) => {
   selectedRestaurantId.value = restaurant.id;
   showDetails.value = true;
@@ -348,6 +356,18 @@ const closeDetails = () => {
 const navigateToRestaurant = (restaurantId) => {
   selectedRestaurantId.value = restaurantId;
   showDetails.value = true;
+};
+
+const viewRestaurantFromProfile = (restaurantId) => {
+  showProfile.value = false;
+  selectedRestaurantId.value = restaurantId;
+  showDetails.value = true;
+};
+
+const handleProfileUpdated = async () => {
+  if (user.value) {
+    await loadUserProfile(user.value.uid);
+  }
 };
 
 const editRestaurant = (restaurant) => {
@@ -374,38 +394,32 @@ const handleLogout = async () => {
 };
 
 const handleAuthSuccess = async () => {
-  // Reload user profile after successful auth
   if (user.value) {
     await loadUserProfile(user.value.uid);
   }
 };
 
-// Load user profile from Firestore
-const loadUserProfile = async (userId) => {
+const loadUserProfile = async (authId) => {
   try {
-    const profile = await usersService.getById(userId);
-    userProfile.value = profile;
+    const customId = await usersService.getCustomIdByAuthId(authId);
+
+    if (customId) {
+      const profile = await usersService.getById(customId);
+      userProfile.value = profile;
+    } else {
+      console.warn('Маппинг authId -> customId не найден для:', authId);
+      userProfile.value = null;
+    }
   } catch (error) {
     console.error('Error loading user profile:', error);
-    // Create user profile if it doesn't exist
-    if (user.value) {
-      await usersService.create(userId, {
-        email: user.value.email,
-        displayName: user.value.displayName || user.value.email?.split('@')[0],
-        role: 'customer',
-        favoriteRestaurants: []
-      });
-      await loadUserProfile(userId);
-    }
+    userProfile.value = null;
   }
 };
 
-// Lifecycle
 onMounted(() => {
   loadRestaurants();
   setupRealtime();
 
-  // Auth state listener
   onAuthStateChanged(auth, async (currentUser) => {
     user.value = currentUser;
     if (currentUser) {
@@ -422,7 +436,6 @@ onUnmounted(() => {
   }
 });
 
-// Watch for sort changes
 watch(() => filters.value.sortBy, () => {
   if (!searchQuery.value) {
     lastDoc.value = null;
@@ -434,13 +447,13 @@ watch(() => filters.value.sortBy, () => {
 <style scoped>
 .catalog-page {
   min-height: 100vh;
-  background: #111; /* Black background */
+  background: #111;
   color: #eee;
 }
 
 .page-header {
   background: #000;
-  color: #ff9800; /* Orange text */
+  color: #ff9800;
   padding: 20px 0;
 }
 
@@ -491,6 +504,29 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .btn-auth:hover {
+  background: #ff9800;
+  color: #000;
+}
+
+.btn-profile {
+  background: #ff9800;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-profile:hover {
+  background: #ffa726;
+  color: #000;
+}
+
+.btn-bookings {
+  background: transparent;
+  border-color: #ff9800;
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.btn-bookings:hover {
   background: #ff9800;
   color: #000;
 }
