@@ -73,13 +73,13 @@
           <!-- Reviews Section -->
           <section class="info-section reviews-section">
             <div class="section-header">
-              <h2>💬 Отзывы ({{ reviews.length }})</h2>
+              <h2>Отзывы ({{ reviews.length }})</h2>
               <button
                 v-if="user"
                 @click="showReviewForm = !showReviewForm"
                 class="btn-add-review"
               >
-                {{ showReviewForm ? 'Отменить' : '✍️ Написать отзыв' }}
+                {{ showReviewForm ? 'Отменить' : 'Написать отзыв' }}
               </button>
             </div>
 
@@ -180,7 +180,6 @@
               </div>
             </div>
 
-            <!-- Pagination for Similar -->
             <div class="pagination" v-if="similarRestaurants.length > similarPerPage">
               <button
                 @click="currentSimilarPage--"
@@ -203,7 +202,6 @@
           </section>
         </div>
 
-        <!-- Right Column: Booking Sidebar -->
         <aside class="booking-sidebar">
           <!-- Availability Status (Real-time) -->
           <div class="availability-status" :class="availabilityClass">
@@ -211,9 +209,8 @@
             <span class="status-text">{{ availabilityText }}</span>
           </div>
 
-          <!-- Booking Form -->
           <div class="booking-card">
-            <h3>📅 Забронировать столик</h3>
+            <h3>Забронировать столик</h3>
 
             <div class="form-group">
               <label>Дата</label>
@@ -630,7 +627,7 @@ watch(() => props.restaurantId, () => {
   color: #ff9800;
   border: 1px solid #ff9800;
   padding: 12px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
@@ -714,7 +711,7 @@ watch(() => props.restaurantId, () => {
 .info-section {
   background: #1a1a1a;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 30px;
 }
 
@@ -768,7 +765,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #ff9800;
   color: #ff9800;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 20px;
   font-size: 0.9rem;
 }
 
@@ -785,7 +782,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #ff9800;
   color: #ff9800;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 20px;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -798,7 +795,7 @@ watch(() => props.restaurantId, () => {
 .review-form {
   background: #222;
   padding: 20px;
-  border-radius: 4px;
+  border-radius: 16px;
   margin-bottom: 30px;
 }
 
@@ -837,7 +834,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #444;
   color: #eee;
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 14px;
   margin-bottom: 15px;
@@ -849,7 +846,7 @@ watch(() => props.restaurantId, () => {
   color: #000;
   border: none;
   padding: 12px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   cursor: pointer;
   font-weight: 600;
   transition: all 0.2s;
@@ -873,7 +870,7 @@ watch(() => props.restaurantId, () => {
 .review-item {
   background: #222;
   padding: 20px;
-  border-radius: 4px;
+  border-radius: 16px;
   border-left: 3px solid #ff9800;
 }
 
@@ -913,7 +910,7 @@ watch(() => props.restaurantId, () => {
 .similar-card {
   background: #222;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s;
@@ -961,7 +958,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #444;
   color: #ff9800;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 20px;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -994,7 +991,7 @@ watch(() => props.restaurantId, () => {
 
 .availability-status {
   padding: 15px;
-  border-radius: 4px;
+  border-radius: 16px;
   text-align: center;
   font-weight: 600;
   display: flex;
@@ -1024,7 +1021,7 @@ watch(() => props.restaurantId, () => {
 .booking-card {
   background: #1a1a1a;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 30px;
 }
 
@@ -1053,7 +1050,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #444;
   color: #eee;
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 12px;
   font-size: 14px;
   font-family: inherit;
 }
@@ -1071,7 +1068,7 @@ watch(() => props.restaurantId, () => {
   color: #000;
   border: none;
   padding: 16px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -1100,7 +1097,7 @@ watch(() => props.restaurantId, () => {
   border: 1px solid #ff9800;
   color: #ff9800;
   padding: 14px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -1130,7 +1127,7 @@ watch(() => props.restaurantId, () => {
 .success-modal {
   background: #1a1a1a;
   border: 2px solid #ff9800;
-  border-radius: 8px;
+  border-radius: 24px;
   padding: 40px;
   text-align: center;
   max-width: 400px;
@@ -1156,7 +1153,7 @@ watch(() => props.restaurantId, () => {
   color: #000;
   border: none;
   padding: 12px 40px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;

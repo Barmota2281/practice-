@@ -469,7 +469,7 @@ onMounted(loadBookings);
   color: #ff9800;
   border: 1px solid #ff9800;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 24px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
@@ -522,7 +522,7 @@ onMounted(loadBookings);
   border: 1px solid #333;
   color: #888;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 20px;
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.2s;
@@ -535,8 +535,8 @@ onMounted(loadBookings);
 
 .filter-count {
   background: rgba(255,255,255,0.15);
-  padding: 1px 6px;
-  border-radius: 10px;
+  padding: 1px 8px;
+  border-radius: 20px;
   font-size: 0.8rem;
 }
 .filter-btn.active .filter-count { background: rgba(0,0,0,0.2); }
@@ -563,7 +563,7 @@ onMounted(loadBookings);
   padding: 80px 20px;
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 20px;
 }
 .empty-icon { font-size: 3rem; margin-bottom: 16px; }
 .empty-block h3 { color: #ff9800; font-size: 1.3rem; margin-bottom: 10px; }
@@ -579,7 +579,7 @@ onMounted(loadBookings);
 .booking-card {
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 20px;
   overflow: hidden;
   transition: border-color 0.2s;
 }
@@ -618,8 +618,8 @@ onMounted(loadBookings);
 .status-badge {
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 4px;
+  padding: 4px 14px;
+  border-radius: 20px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -670,7 +670,7 @@ onMounted(loadBookings);
   background: #222;
   border: 1px solid #ff9800;
   color: #ff9800;
-  border-radius: 4px;
+  border-radius: 50%;
   cursor: pointer;
   font-size: 1rem;
   font-weight: 700;
@@ -722,7 +722,7 @@ onMounted(loadBookings);
 .form-group textarea {
   background: #222;
   border: 1px solid #3a3a3a;
-  border-radius: 4px;
+  border-radius: 12px;
   color: #eee;
   padding: 8px 10px;
   font-size: 0.9rem;
@@ -760,8 +760,8 @@ onMounted(loadBookings);
 }
 
 .btn-action {
-  padding: 7px 14px;
-  border-radius: 4px;
+  padding: 7px 16px;
+  border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -801,7 +801,7 @@ onMounted(loadBookings);
 .finalize-panel {
   background: #1a1a1a;
   border: 1px solid #ff9800;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 20px 24px;
   display: flex;
   justify-content: space-between;
@@ -833,7 +833,7 @@ onMounted(loadBookings);
   color: #000;
   border: none;
   padding: 12px 28px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
@@ -848,7 +848,7 @@ onMounted(loadBookings);
   color: #f44336;
   border: 1px solid #f44336;
   padding: 12px 28px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
@@ -871,7 +871,7 @@ onMounted(loadBookings);
 .confirm-modal {
   background: #1e1e1e;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 32px;
   max-width: 420px;
   width: 100%;
@@ -891,7 +891,7 @@ onMounted(loadBookings);
   color: #000;
   border: none;
   padding: 10px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
@@ -906,7 +906,7 @@ onMounted(loadBookings);
   color: #aaa;
   border: 1px solid #444;
   padding: 10px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -922,7 +922,7 @@ onMounted(loadBookings);
   background: #ff9800;
   color: #000;
   padding: 12px 28px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 700;
   z-index: 2000;

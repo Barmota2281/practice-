@@ -79,8 +79,8 @@ const clearSearch = () => {
   align-items: center;
   background: #1a1a1a;
   border: 1px solid #333;
-  border-radius: 2px;
-  padding: 0 16px;
+  border-radius: 28px;
+  padding: 0 20px;
   transition: border-color 0.2s ease;
 }
 
@@ -131,6 +131,7 @@ const clearSearch = () => {
   margin-top: 12px;
   background: #1a1a1a;
   border: 1px solid #333;
+  border-radius: 16px;
   padding: 10px 16px;
 }
 

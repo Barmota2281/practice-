@@ -179,10 +179,10 @@ const handleSubmit = async () => {
 
 .form-group input {
   width: 100%;
-  padding: 10px;
+  padding: 10px 14px;
   background: #2c2c2c;
   border: 1px solid #444;
-  border-radius: 6px;
+  border-radius: 12px;
   color: #fff;
   font-size: 16px;
   box-sizing: border-box;
@@ -199,7 +199,7 @@ const handleSubmit = async () => {
   background: #ff9800;
   color: #000;
   border: none;
-  border-radius: 6px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;

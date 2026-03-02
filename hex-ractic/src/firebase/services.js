@@ -325,7 +325,7 @@ export const usersService = {
     const customId = await generateUserId();
     const user = {
       ...userData,
-      customId, // Добавляем кастомный ID в данные
+      customId,
       createdAt: serverTimestamp()
     };
     await setDoc(doc(db, 'users', customId), user);
@@ -336,8 +336,8 @@ export const usersService = {
     const customId = await generateUserId();
     const user = {
       ...userData,
-      customId, // Кастомный ID (user_1, user_2, etc)
-      authId,   // Firebase Auth UID для привязки
+      customId,
+      authId,
       createdAt: serverTimestamp()
     };
     await setDoc(doc(db, 'users', customId), user);

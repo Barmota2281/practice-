@@ -192,7 +192,7 @@ const handleSubmit = async () => {
 .modal-content {
   background: #1e1e1e;
   padding: 30px;
-  border-radius: 12px;
+  border-radius: 20px;
   width: 100%;
   max-width: 600px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -246,10 +246,10 @@ const handleSubmit = async () => {
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 10px;
+  padding: 10px 14px;
   background: #2c2c2c;
   border: 1px solid #444;
-  border-radius: 6px;
+  border-radius: 12px;
   color: #fff;
   font-size: 16px;
   box-sizing: border-box;
@@ -285,7 +285,7 @@ const handleSubmit = async () => {
   flex: 1;
   padding: 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;

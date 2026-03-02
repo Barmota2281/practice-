@@ -569,7 +569,7 @@ onMounted(async () => {
   color: #ff9800;
   border: 1px solid #ff9800;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 24px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
@@ -600,7 +600,7 @@ onMounted(async () => {
 .stat-card {
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 16px;
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
@@ -638,7 +638,7 @@ onMounted(async () => {
   border: none;
   border-bottom: 3px solid transparent;
   color: #888;
-  padding: 10px 20px;
+  padding: 10px 24px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -646,6 +646,7 @@ onMounted(async () => {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: -1px;
+  border-radius: 12px 12px 0 0;
 }
 .nav-tab:hover { color: #ff9800; }
 .nav-tab.active { color: #ff9800; border-bottom-color: #ff9800; }
@@ -674,8 +675,8 @@ onMounted(async () => {
   background: #1a1a1a;
   border: 1px solid #333;
   color: #eee;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 8px 14px;
+  border-radius: 20px;
   font-size: 0.9rem;
   transition: border-color 0.2s;
 }
@@ -701,7 +702,7 @@ onMounted(async () => {
 .data-table {
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -750,8 +751,8 @@ onMounted(async () => {
 .status-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -762,16 +763,16 @@ onMounted(async () => {
 .role-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
   text-transform: uppercase;
 }
 .role-admin { background: #ff9800; color: #000; }
 .role-user { background: #222; color: #888; border: 1px solid #333; }
 
 .btn-sm {
-  padding: 5px 10px;
-  border-radius: 4px;
+  padding: 5px 12px;
+  border-radius: 16px;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -812,7 +813,7 @@ onMounted(async () => {
 .form-modal {
   background: #1e1e1e;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 32px;
   max-width: 700px;
   width: 100%;
@@ -843,9 +844,9 @@ onMounted(async () => {
 .form-group textarea {
   background: #2a2a2a;
   border: 1px solid #3a3a3a;
-  border-radius: 4px;
+  border-radius: 12px;
   color: #eee;
-  padding: 9px 11px;
+  padding: 9px 13px;
   font-size: 0.9rem;
   transition: border-color 0.2s;
 }
@@ -856,7 +857,7 @@ onMounted(async () => {
 .confirm-modal {
   background: #1e1e1e;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 32px;
   max-width: 420px;
   width: 100%;
@@ -877,7 +878,7 @@ onMounted(async () => {
   color: #000;
   border: none;
   padding: 10px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
@@ -892,7 +893,7 @@ onMounted(async () => {
   color: #aaa;
   border: 1px solid #444;
   padding: 10px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -908,7 +909,7 @@ onMounted(async () => {
   background: #ff9800;
   color: #000;
   padding: 12px 28px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 0.95rem;
   font-weight: 700;
   z-index: 2000;

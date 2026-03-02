@@ -164,6 +164,7 @@ const resetFilters = () => {
 .filters-panel {
   background: #1a1a1a;
   border: 1px solid #333;
+  border-radius: 20px;
   padding: 24px 20px;
   position: sticky;
   top: 20px;
@@ -190,13 +191,14 @@ const resetFilters = () => {
 .reset-btn {
   background: transparent;
   border: 1px solid #333;
-  padding: 6px 12px;
+  padding: 6px 14px;
   cursor: pointer;
   color: #888;
   font-size: 0.8rem;
   transition: all 0.2s ease;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  border-radius: 20px;
 }
 
 .reset-btn:hover {
@@ -220,14 +222,14 @@ const resetFilters = () => {
 
 .filter-select {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 14px;
   border: 1px solid #333;
+  border-radius: 12px;
   font-size: 0.9rem;
   color: #eee;
   background: #222;
   cursor: pointer;
   transition: border-color 0.2s ease;
-  font-weight: 400;
 }
 
 .filter-select:focus {
@@ -242,8 +244,9 @@ const resetFilters = () => {
 }
 
 .rating-btn, .price-btn {
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid #333;
+  border-radius: 20px;
   background: #222;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -281,14 +284,41 @@ const resetFilters = () => {
   color: #ff9800;
 }
 
-.tag-checkbox input {
-  margin-right: 10px;
-  cursor: pointer;
-  width: 16px;
-  height: 16px;
-  border: 1px solid #333;
+.tag-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #555;
+  border-radius: 50%;
   background: #222;
-  accent-color: #ff9800;
+  cursor: pointer;
+  margin-right: 10px;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tag-checkbox input[type="checkbox"]:checked {
+  background: #ff9800;
+  border-color: #ff9800;
+}
+
+.tag-checkbox input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #000;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.tag-checkbox input[type="checkbox"]:hover {
+  border-color: #ff9800;
 }
 
 .tag-checkbox span {

@@ -422,11 +422,11 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   position: fixed;
   top: 20px;
   left: 20px;
-  background: rgba(0,0,0,0.85);
+  background: rgba(0, 0, 0, 0.85);
   color: #ff9800;
   border: 1px solid #ff9800;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 24px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
@@ -449,7 +449,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .profile-sidebar {
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 24px;
   height: fit-content;
 }
@@ -491,8 +491,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .admin-badge {
   background: #ff9800;
   color: #000;
-  padding: 3px 10px;
-  border-radius: 4px;
+  padding: 3px 12px;
+  border-radius: 20px;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -510,8 +510,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   border: none;
   color: #bbb;
   text-align: left;
-  padding: 10px 14px;
-  border-radius: 4px;
+  padding: 10px 16px;
+  border-radius: 20px;
   cursor: pointer;
   font-size: 0.95rem;
   transition: all 0.2s;
@@ -529,7 +529,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .profile-content {
   background: #1a1a1a;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 20px;
   padding: 28px;
 }
 
@@ -558,10 +558,10 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .form-group input[type="text"],
 .form-group input[type="tel"] {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 14px;
   background: #222;
   border: 1px solid #3a3a3a;
-  border-radius: 4px;
+  border-radius: 12px;
   color: #eee;
   font-size: 15px;
   box-sizing: border-box;
@@ -581,9 +581,36 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   font-size: 0.95rem;
 }
 .toggle-label input[type="checkbox"] {
-  accent-color: #ff9800;
-  width: 16px;
-  height: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #555;
+  border-radius: 50%;
+  background: #222;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.toggle-label input[type="checkbox"]:checked {
+  background: #ff9800;
+  border-color: #ff9800;
+}
+.toggle-label input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #000;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+.toggle-label input[type="checkbox"]:hover {
+  border-color: #ff9800;
 }
 
 .error-msg { color: #f44336; font-size: 0.9rem; margin-bottom: 10px; }
@@ -594,7 +621,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   color: #000;
   border: none;
   padding: 11px 28px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -608,8 +635,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   background: #ff9800;
   color: #000;
   border: none;
-  padding: 6px 14px;
-  border-radius: 4px;
+  padding: 6px 16px;
+  border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -621,8 +648,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   background: transparent;
   color: #ff9800;
   border: 1px solid #ff9800;
-  padding: 6px 14px;
-  border-radius: 4px;
+  padding: 6px 16px;
+  border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -634,8 +661,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   background: transparent;
   color: #f44336;
   border: 1px solid #f44336;
-  padding: 6px 14px;
-  border-radius: 4px;
+  padding: 6px 16px;
+  border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -670,7 +697,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
   color: #666;
   background: #161616;
   border: 1px solid #2a2a2a;
-  border-radius: 4px;
+  border-radius: 16px;
 }
 
 .list {
@@ -682,7 +709,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .list-item {
   background: #222;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 16px;
   padding: 16px;
   transition: border-color 0.2s;
 }
@@ -706,8 +733,8 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .status-badge {
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 4px;
+  padding: 3px 12px;
+  border-radius: 20px;
   text-transform: uppercase;
 }
 .status-pending { background: #333; color: #ff9800; border: 1px solid #ff9800; }
@@ -778,7 +805,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .edit-textarea {
   background: #222;
   border: 1px solid #3a3a3a;
-  border-radius: 4px;
+  border-radius: 12px;
   color: #eee;
   padding: 10px;
   font-size: 0.95rem;
@@ -798,7 +825,7 @@ watch(() => props.userProfile, loadProfile, { deep: true });
 .favorite-card {
   background: #222;
   border: 1px solid #2c2c2c;
-  border-radius: 4px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   transition: border-color 0.2s;

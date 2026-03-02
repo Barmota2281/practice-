@@ -77,7 +77,7 @@ const handleImageError = (e) => {
 <style scoped>
 .restaurant-card {
   background: #1a1a1a;
-  border-radius: 4px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid #333;
   transition: all 0.2s ease;
@@ -118,8 +118,8 @@ const handleImageError = (e) => {
   top: 12px;
   right: 12px;
   background: rgba(0, 0, 0, 0.8);
-  padding: 4px 10px;
-  border-radius: 2px;
+  padding: 4px 12px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -209,7 +209,7 @@ const handleImageError = (e) => {
   flex: 1;
   padding: 10px;
   border: none;
-  border-radius: 4px;
+  border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;

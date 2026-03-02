@@ -497,8 +497,8 @@ watch(() => filters.value.sortBy, () => {
 .admin-badge {
   background: #9c27b0;
   color: #fff;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
 }
@@ -507,8 +507,8 @@ watch(() => filters.value.sortBy, () => {
   background: transparent;
   border: 1px solid #ff9800;
   color: #ff9800;
-  padding: 8px 16px;
-  border-radius: 4px;
+  padding: 8px 20px;
+  border-radius: 24px;
   transition: all 0.3s;
   cursor: pointer;
 }
@@ -625,7 +625,7 @@ watch(() => filters.value.sortBy, () => {
   padding: 80px 20px;
   background: #1a1a1a;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 20px;
 }
 
 .spinner {
@@ -669,7 +669,7 @@ watch(() => filters.value.sortBy, () => {
   color: #000;
   border: none;
   padding: 12px 32px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -698,7 +698,7 @@ watch(() => filters.value.sortBy, () => {
   color: #ff9800;
   border: 1px solid #ff9800;
   padding: 14px 48px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -736,13 +736,13 @@ watch(() => filters.value.sortBy, () => {
   padding: 20px;
   background: #1a1a1a;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 16px;
 }
 
 .admin-panel {
   background: #1a1a1a;
   border: 1px solid #9c27b0;
-  border-radius: 4px;
+  border-radius: 16px;
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -758,7 +758,7 @@ watch(() => filters.value.sortBy, () => {
   color: #fff;
   border: none;
   padding: 12px 24px;
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
