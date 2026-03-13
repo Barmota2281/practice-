@@ -1,7 +1,7 @@
 import { db } from './config.js';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
-// Функция для создания тестовых данных для коллекции restaurants
+
 export async function createRestaurantsCollection() {
   try {
     const restaurantsRef = collection(db, 'restaurants');
@@ -119,13 +119,12 @@ export async function createRestaurantsCollection() {
       console.log(`Ресторан ${restaurant.name} создан с ID: ${docRef.id}`);
     }
 
-    console.log('✅ Коллекция restaurants успешно создана!');
+    console.log('Коллекция restaurants успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции restaurants:', error);
   }
 }
 
-// Функция для создания тестовых данных для коллекции tables
 export async function createTablesCollection() {
   try {
     const tablesRef = collection(db, 'tables');
@@ -137,7 +136,7 @@ export async function createTablesCollection() {
         location: 'У окна',
         isActive: true,
         minBookingTime: 60,
-        restaurantId: 'restaurant_1' // Замените на реальный ID ресторана
+        restaurantId: 'restaurant_1'
       },
       {
         number: 2,
@@ -178,13 +177,12 @@ export async function createTablesCollection() {
       console.log(`Столик ${table.number} создан с ID: ${docRef.id}`);
     }
 
-    console.log('✅ Коллекция tables успешно создана!');
+    console.log('Коллекция tables успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции tables:', error);
   }
 }
 
-// Функция для создания коллекции bookings
 export async function createBookingsCollection() {
   try {
     const bookingsRef = collection(db, 'bookings');
@@ -207,13 +205,12 @@ export async function createBookingsCollection() {
     };
 
     const docRef = await addDoc(bookingsRef, sampleBooking);
-    console.log(`✅ Коллекция bookings создана с образцом ID: ${docRef.id}`);
+    console.log(`Коллекция bookings создана с образцом ID: ${docRef.id}`);
   } catch (error) {
     console.error('Ошибка при создании коллекции bookings:', error);
   }
 }
 
-// Функция для создания коллекции users
 export async function createUsersCollection() {
   try {
     const usersRef = collection(db, 'users');
@@ -250,13 +247,12 @@ export async function createUsersCollection() {
       console.log(`Пользователь ${user.displayName} создан с ID: ${docRef.id}`);
     }
 
-    console.log('✅ Коллекция users успешно создана!');
+    console.log('Коллекция users успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции users:', error);
   }
 }
 
-// Функция для создания коллекции timeSlots
 export async function createTimeSlotsCollection() {
   try {
     const timeSlotsRef = collection(db, 'timeSlots');
@@ -279,13 +275,12 @@ export async function createTimeSlotsCollection() {
       }
     }
 
-    console.log('✅ Коллекция timeSlots успешно создана!');
+    console.log('Коллекция timeSlots успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции timeSlots:', error);
   }
 }
 
-// Функция для создания коллекции reviews
 export async function createReviewsCollection() {
   try {
     const reviewsRef = collection(db, 'reviews');
@@ -314,13 +309,12 @@ export async function createReviewsCollection() {
       console.log(`Отзыв создан с ID: ${docRef.id}`);
     }
 
-    console.log('✅ Коллекция reviews успешно создана!');
+    console.log('Коллекция reviews успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции reviews:', error);
   }
 }
 
-// Функция для создания коллекции notifications
 export async function createNotificationsCollection() {
   try {
     const notificationsRef = collection(db, 'notifications');
@@ -347,15 +341,14 @@ export async function createNotificationsCollection() {
       console.log(`Уведомление создано с ID: ${docRef.id}`);
     }
 
-    console.log('✅ Коллекция notifications успешно создана!');
+    console.log('Коллекция notifications успешно создана!');
   } catch (error) {
     console.error('Ошибка при создании коллекции notifications:', error);
   }
 }
 
-// Главная функция для создания всех коллекций
 export async function initializeAllCollections() {
-  console.log('🚀 Начинаем создание коллекций...\n');
+  console.log('Начинаем создание коллекций...\n');
 
   await createRestaurantsCollection();
   console.log('');
@@ -378,5 +371,5 @@ export async function initializeAllCollections() {
   await createNotificationsCollection();
   console.log('');
 
-  console.log('🎉 Все коллекции успешно созданы!');
+  console.log('Все коллекции успешно созданы!');
 }

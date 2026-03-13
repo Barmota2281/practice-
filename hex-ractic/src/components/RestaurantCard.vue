@@ -62,15 +62,15 @@ const props = defineProps({
   }
 });
 
-defineEmits(['click', 'book', 'details', 'edit']);
+const emit = defineEmits(['click', 'book', 'details', 'edit']);
 
 const truncatedDescription = computed(() => {
   const desc = props.restaurant.description || '';
   return desc.length > 120 ? desc.substring(0, 120) + '...' : desc;
 });
 
-const handleImageError = (e) => {
-  e.target.src = 'https://via.placeholder.com/400x250?text=Ресторан';
+const editRestaurant = (restaurant) => {
+  emit('edit', restaurant);
 };
 </script>
 
@@ -201,6 +201,7 @@ const handleImageError = (e) => {
   display: flex;
   gap: 8px;
   margin-top: auto;
+  flex-wrap: wrap;
 }
 
 .btn-admin,
@@ -218,12 +219,12 @@ const handleImageError = (e) => {
 }
 
 .btn-admin {
-  background: #9c27b0;
+  background: darkred;
   color: #fff;
 }
 
 .btn-admin:hover {
-  background: #7b1fa2;
+  background: red;
 }
 
 .btn-primary {

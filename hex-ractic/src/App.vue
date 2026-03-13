@@ -1,13 +1,10 @@
-<script setup>
-import CatalogPage from './components/CatalogPage.vue';
-</script>
-
 <template>
-  <CatalogPage />
+  <router-view />
 </template>
 
+<script setup>
+</script>
+
 <style scoped>
-
 </style>
-
 

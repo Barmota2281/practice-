@@ -1,6 +1,6 @@
 <template>
   <div class="profile-page">
-    <button @click="$emit('close')" class="btn-back">
+    <button @click="router.push('/')" class="btn-back">
       &larr; Назад к каталогу
     </button>
 
@@ -170,7 +170,7 @@
               v-for="restaurant in favorites"
               :key="restaurant.id"
               class="favorite-card"
-              @click="$emit('view-restaurant', restaurant.id)"
+              @click="router.push(`/restaurant/${restaurant.id}`)"
             >
               <img
                 :src="restaurant.images?.[0] || 'https://via.placeholder.com/300x180?text=Ресторан'"
@@ -199,6 +199,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { bookingsService, usersService, restaurantsService } from '../firebase/services';
 import { doc, updateDoc, getDocs, query, where, collection, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
@@ -208,7 +209,9 @@ const props = defineProps({
   userProfile: { type: Object, default: null }
 });
 
-const emit = defineEmits(['close', 'view-restaurant', 'profile-updated']);
+const emit = defineEmits(['profile-updated']);
+
+const router = useRouter();
 
 const activeTab = ref('profile');
 

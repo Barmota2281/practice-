@@ -15,7 +15,7 @@
 
 body {
   margin: 0;
-  display: block; /* Изменил с flex/place-items:center который центрировал все по дефолту */
+  display: block;
   min-width: 320px;
   min-height: 100vh;
   background-color: #111;

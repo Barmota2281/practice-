@@ -1,6 +1,6 @@
 <template>
   <div class="bookings-page">
-    <button @click="$emit('close')" class="btn-back">&larr; Назад к каталогу</button>
+    <button @click="router.push('/')" class="btn-back">&larr; Назад к каталогу</button>
 
     <div class="bookings-container">
       <div class="page-header">
@@ -33,7 +33,7 @@
         <div class="empty-icon">&#x1F4C5;</div>
         <h3>{{ activeFilter === 'all' ? 'У вас пока нет бронирований' : 'Нет бронирований с таким статусом' }}</h3>
         <p>Перейдите в каталог и забронируйте столик в любом ресторане</p>
-        <button @click="$emit('close')" class="btn-primary">Перейти в каталог</button>
+        <button @click="router.push('/')" class="btn-primary">Перейти в каталог</button>
       </div>
 
       <div v-else class="bookings-list">
@@ -159,7 +159,7 @@
                 Удалить
               </button>
               <button
-                @click="$emit('view-restaurant', booking.restaurantId)"
+                @click="router.push(`/restaurant/${booking.restaurantId}`)"
                 class="btn-action btn-view"
               >
                 Смотреть ресторан
@@ -213,6 +213,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { bookingsService } from '../firebase/services';
 import { doc, updateDoc, serverTimestamp, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
@@ -221,7 +222,7 @@ const props = defineProps({
   user: { type: Object, required: true }
 });
 
-defineEmits(['close', 'view-restaurant']);
+const router = useRouter();
 
 const bookings = ref([]);
 const loading = ref(false);

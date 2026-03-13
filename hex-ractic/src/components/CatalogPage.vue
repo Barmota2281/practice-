@@ -495,7 +495,7 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .admin-badge {
-  background: #9c27b0;
+  background: darkred;
   color: #fff;
   padding: 4px 12px;
   border-radius: 20px;
@@ -741,20 +741,19 @@ watch(() => filters.value.sortBy, () => {
 
 .admin-panel {
   background: #1a1a1a;
-  border: 1px solid #9c27b0;
   border-radius: 16px;
   padding: 20px;
   margin-bottom: 20px;
 }
 
 .admin-panel h3 {
-  color: #9c27b0;
+  color: darkred;
   margin-bottom: 15px;
   font-size: 1.1rem;
 }
 
 .btn-add-restaurant {
-  background: #9c27b0;
+  background: darkred;
   color: #fff;
   border: none;
   padding: 12px 24px;
@@ -766,7 +765,7 @@ watch(() => filters.value.sortBy, () => {
 }
 
 .btn-add-restaurant:hover {
-  background: #7b1fa2;
+  background: red;
 }
 
 @media (max-width: 1024px) {

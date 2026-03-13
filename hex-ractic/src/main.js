@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import './firebase/initCounters.js' // Инициализация счетчиков для уникальных ID
+import router from './router/index.js'
+import './firebase/initCounters.js'
 
-createApp(App).mount('#app')
+createApp(App).use(router).mount('#app')

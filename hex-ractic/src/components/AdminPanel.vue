@@ -1,6 +1,6 @@
 <template>
   <div class="admin-panel">
-    <button @click="$emit('close')" class="btn-back">&larr; Назад к каталогу</button>
+    <button @click="router.push('/')" class="btn-back">&larr; Назад к каталогу</button>
 
     <div class="admin-container">
       <div class="admin-header">
@@ -270,6 +270,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import {
   collection,
   getDocs,
@@ -287,7 +288,7 @@ const props = defineProps({
   user: { type: Object, required: true }
 });
 
-defineEmits(['close']);
+const router = useRouter();
 
 const activeTab = ref('restaurants');
 

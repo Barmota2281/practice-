@@ -1,7 +1,7 @@
 <template>
   <div class="restaurant-details" v-if="restaurant">
     <!-- Back Button -->
-    <button @click="$emit('close')" class="btn-back">
+    <button @click="router.push('/')" class="btn-back">
       ← Назад к списку
     </button>
 
@@ -164,7 +164,7 @@
                 v-for="similar in paginatedSimilar"
                 :key="similar.id"
                 class="similar-card"
-                @click="$emit('navigate', similar.id)"
+                @click="router.push(`/restaurant/${similar.id}`)"
               >
                 <img
                   :src="similar.images?.[0] || 'https://via.placeholder.com/200x150'"
@@ -174,7 +174,7 @@
                   <h4>{{ similar.name }}</h4>
                   <div class="similar-meta">
                     <span class="rating">⭐ {{ similar.rating?.toFixed(1) }}</span>
-                    <span class="price">{{ '₽'.repeat(similar.priceRange || 1) }}</span>
+                    <span class="price">{{ '$'.repeat(similar.priceRange || 1) }}</span>
                   </div>
                 </div>
               </div>
@@ -276,7 +276,7 @@
             </button>
             <button
               v-else
-              @click="$emit('show-auth')"
+              @click="router.push('/login')"
               class="btn-book"
             >
               Войдите для бронирования
@@ -294,7 +294,7 @@
             class="btn-favorite"
             :class="{ active: isFavorite }"
           >
-            {{ isFavorite ? '❤️ В избранном' : '🤍 Добавить в избранное' }}
+            {{ isFavorite ? 'В избранном' : 'Добавить в избранное' }}
           </button>
         </aside>
       </div>
@@ -320,6 +320,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { restaurantsService, reviewsService, bookingsService, usersService } from '../firebase/services';
 
 const props = defineProps({
@@ -333,7 +334,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['close', 'navigate', 'show-auth']);
+const router = useRouter();
 
 // State
 const restaurant = ref(null);
@@ -872,6 +873,7 @@ watch(() => props.restaurantId, () => {
   padding: 20px;
   border-radius: 16px;
   border-left: 3px solid #ff9800;
+  margin-bottom: 10px;
 }
 
 .review-header {

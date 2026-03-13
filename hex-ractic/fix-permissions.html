@@ -262,7 +262,7 @@ service cloud.firestore {
         </div>
 
         <div class="success">
-            ✅ <strong>После выполнения этих шагов всё заработает!</strong><br>
+             <strong>После выполнения этих шагов всё заработает!</strong><br>
             Коллекции будут успешно созданы в вашей базе данных Firebase.
         </div>
 
@@ -335,7 +335,7 @@ service cloud.firestore {
         function copyRules(button) {
             const code = document.getElementById('rules-code').textContent;
             navigator.clipboard.writeText(code).then(() => {
-                button.textContent = '✅ Скопировано!';
+                button.textContent = 'Скопировано!';
                 button.classList.add('copied');
                 setTimeout(() => {
                     button.textContent = '📋 Копировать';
@@ -347,7 +347,7 @@ service cloud.firestore {
         function copyProduction(button) {
             const code = document.getElementById('production-rules').textContent;
             navigator.clipboard.writeText(code).then(() => {
-                button.textContent = '✅ Скопировано!';
+                button.textContent = 'Скопировано!';
                 button.classList.add('copied');
                 setTimeout(() => {
                     button.textContent = '📋 Копировать';

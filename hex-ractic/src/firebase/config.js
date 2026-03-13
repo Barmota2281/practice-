@@ -13,7 +13,6 @@ const firebaseConfig = {
   measurementId: "G-0LB3FPW4V3"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const db = getFirestore(app);

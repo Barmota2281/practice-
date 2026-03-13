@@ -87,7 +87,7 @@ const handleSubmit = async () => {
         favoriteRestaurants: []
       });
 
-      console.log('✅ Пользователь создан с уникальным ID');
+      console.log('Пользователь создан с уникальным ID');
     }
     emit('success');
     emit('close');

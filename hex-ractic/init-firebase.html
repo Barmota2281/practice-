@@ -280,7 +280,7 @@
 
             for (const restaurant of sampleRestaurants) {
                 const docRef = await addDoc(restaurantsRef, restaurant);
-                log(`  ✅ Ресторан ${restaurant.name} создан с ID: ${docRef.id}`, 'success');
+                log(` Ресторан ${restaurant.name} создан с ID: ${docRef.id}`, 'success');
             }
         }
 
@@ -298,7 +298,7 @@
 
             for (const table of sampleTables) {
                 const docRef = await addDoc(tablesRef, table);
-                log(`  ✅ Столик ${table.number} создан с ID: ${docRef.id}`, 'success');
+                log(` Столик ${table.number} создан с ID: ${docRef.id}`, 'success');
             }
         }
 
@@ -324,11 +324,11 @@
             };
 
             const docRef = await addDoc(bookingsRef, sampleBooking);
-            log(`  ✅ Бронирование создано с ID: ${docRef.id}`, 'success');
+            log(` Бронирование создано с ID: ${docRef.id}`, 'success');
         }
 
         async function createUsersCollection() {
-            log('🔸 Создание коллекции users...');
+            log('Создание коллекции users...');
             const usersRef = collection(db, 'users');
 
             const sampleUsers = [
@@ -339,7 +339,7 @@
 
             for (const user of sampleUsers) {
                 const docRef = await addDoc(usersRef, user);
-                log(`  ✅ ${user.displayName} создан с ID: ${docRef.id}`, 'success');
+                log(` ${user.displayName} создан с ID: ${docRef.id}`, 'success');
             }
         }
 
@@ -364,7 +364,7 @@
                     count++;
                 }
             }
-            log(`  ✅ Создано ${count} временных слотов`, 'success');
+            log(` Создано ${count} временных слотов`, 'success');
         }
 
         async function createReviewsCollection() {
@@ -378,7 +378,7 @@
 
             for (const review of sampleReviews) {
                 const docRef = await addDoc(reviewsRef, review);
-                log(`  ✅ Отзыв создан с ID: ${docRef.id}`, 'success');
+                log(` Отзыв создан с ID: ${docRef.id}`, 'success');
             }
         }
 
@@ -393,7 +393,7 @@
 
             for (const notification of sampleNotifications) {
                 const docRef = await addDoc(notificationsRef, notification);
-                log(`  ✅ Уведомление создано с ID: ${docRef.id}`, 'success');
+                log(` Уведомление создано с ID: ${docRef.id}`, 'success');
             }
         }
 
