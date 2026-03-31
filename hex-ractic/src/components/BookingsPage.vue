@@ -942,4 +942,3 @@ onMounted(loadBookings);
 }
 </style>
 
-

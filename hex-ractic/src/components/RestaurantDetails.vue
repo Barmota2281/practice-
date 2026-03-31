@@ -1,11 +1,10 @@
 <template>
   <div class="restaurant-details" v-if="restaurant">
-    <!-- Back Button -->
+    
     <button @click="router.push('/')" class="btn-back">
       ← Назад к списку
     </button>
 
-    <!-- Header Section -->
     <div class="details-header">
       <div class="header-image">
         <img
@@ -28,18 +27,16 @@
       </div>
     </div>
 
-    <!-- Main Content -->
     <div class="details-content">
       <div class="content-wrapper">
-        <!-- Left Column: Info -->
+        
         <div class="main-column">
-          <!-- Description -->
+          
           <section class="info-section">
             <h2>Описание</h2>
             <p class="description">{{ restaurant.description }}</p>
           </section>
 
-          <!-- Address & Contact -->
           <section class="info-section">
             <h2>Контакты</h2>
             <div class="contact-info">
@@ -49,7 +46,6 @@
             </div>
           </section>
 
-          <!-- Opening Hours -->
           <section class="info-section" v-if="restaurant.openingHours">
             <h2>Часы работы</h2>
             <div class="opening-hours">
@@ -60,7 +56,6 @@
             </div>
           </section>
 
-          <!-- Tags -->
           <section class="info-section" v-if="restaurant.tags?.length">
             <h2>Особенности</h2>
             <div class="tags-list">
@@ -70,7 +65,6 @@
             </div>
           </section>
 
-          <!-- Reviews Section -->
           <section class="info-section reviews-section">
             <div class="section-header">
               <h2>Отзывы ({{ reviews.length }})</h2>
@@ -83,7 +77,6 @@
               </button>
             </div>
 
-            <!-- Review Form -->
             <div v-if="showReviewForm" class="review-form">
               <h3>Ваш отзыв</h3>
               <div class="rating-input">
@@ -110,7 +103,6 @@
               </button>
             </div>
 
-            <!-- Reviews List -->
             <div class="reviews-list">
               <div v-if="loading" class="loading">Загрузка отзывов...</div>
               <div v-else-if="!reviews.length" class="empty-state">
@@ -132,7 +124,6 @@
                   <p class="review-comment">{{ review.comment }}</p>
                 </div>
 
-                <!-- Pagination for Reviews -->
                 <div class="pagination" v-if="reviews.length > reviewsPerPage">
                   <button
                     @click="currentReviewPage--"
@@ -156,7 +147,6 @@
             </div>
           </section>
 
-          <!-- Similar Restaurants -->
           <section class="info-section similar-section">
             <h2>Похожие рестораны</h2>
             <div class="similar-grid">
@@ -203,7 +193,7 @@
         </div>
 
         <aside class="booking-sidebar">
-          <!-- Availability Status (Real-time) -->
+          
           <div class="availability-status" :class="availabilityClass">
             <span class="status-icon">{{ availabilityIcon }}</span>
             <span class="status-text">{{ availabilityText }}</span>
@@ -287,7 +277,6 @@
             </p>
           </div>
 
-          <!-- Save to Favorites -->
           <button
             v-if="user"
             @click="toggleFavorite"
@@ -300,7 +289,6 @@
       </div>
     </div>
 
-    <!-- Success Modal -->
     <div v-if="showSuccessModal" class="modal-overlay" @click="showSuccessModal = false">
       <div class="success-modal" @click.stop>
         <div class="success-icon">✅</div>
@@ -311,7 +299,6 @@
     </div>
   </div>
 
-  <!-- Loading State -->
   <div v-else class="loading-container">
     <div class="spinner"></div>
     <p>Загрузка информации о ресторане...</p>
@@ -334,28 +321,20 @@ const props = defineProps({
   }
 });
 
-const router = useRouter();
-
-// State
+const router = useRouter();
 const restaurant = ref(null);
 const reviews = ref([]);
 const similarRestaurants = ref([]);
 const loading = ref(false);
 const showReviewForm = ref(false);
 const showSuccessModal = ref(false);
-const isFavorite = ref(false);
-
-// Real-time availability
+const isFavorite = ref(false);
 const availableSlots = ref(5); // Mock data - будет обновляться в реальном времени
-const lastUpdate = ref(new Date());
-
-// Pagination
+const lastUpdate = ref(new Date());
 const currentReviewPage = ref(1);
 const reviewsPerPage = 5;
 const currentSimilarPage = ref(1);
-const similarPerPage = 3;
-
-// Booking form
+const similarPerPage = 3;
 const booking = ref({
   date: '',
   time: '',
@@ -363,15 +342,11 @@ const booking = ref({
   name: '',
   phone: '',
   comment: ''
-});
-
-// Review form
+});
 const newReview = ref({
   rating: 0,
   comment: ''
-});
-
-// Computed
+});
 const minDate = computed(() => {
   const today = new Date();
   return today.toISOString().split('T')[0];
@@ -410,9 +385,7 @@ const availabilityText = computed(() => {
   if (availableSlots.value > 5) return `Доступно ${availableSlots.value} столиков`;
   if (availableSlots.value > 0) return `Осталось ${availableSlots.value} столиков`;
   return 'Свободных мест нет';
-});
-
-// Pagination computed
+});
 const totalReviewPages = computed(() => Math.ceil(reviews.value.length / reviewsPerPage));
 const paginatedReviews = computed(() => {
   const start = (currentReviewPage.value - 1) * reviewsPerPage;
@@ -425,16 +398,13 @@ const paginatedSimilar = computed(() => {
   return similarRestaurants.value.slice(start, start + similarPerPage);
 });
 
-// Methods
 const loadRestaurantDetails = async () => {
   loading.value = true;
   try {
     restaurant.value = await restaurantsService.getById(props.restaurantId);
 
-    // Load reviews
     reviews.value = await reviewsService.getByRestaurant(props.restaurantId);
 
-    // Load similar restaurants
     if (restaurant.value?.category) {
       const allRestaurants = await restaurantsService.filter(
         { category: restaurant.value.category },
@@ -445,7 +415,6 @@ const loadRestaurantDetails = async () => {
         .slice(0, 6);
     }
 
-    // Check if favorite
     if (props.user) {
       const userProfile = await usersService.getById(props.user.uid);
       isFavorite.value = userProfile?.favoriteRestaurants?.includes(props.restaurantId) || false;
@@ -457,8 +426,7 @@ const loadRestaurantDetails = async () => {
   }
 };
 
-const checkAvailability = () => {
-  // Mock real-time availability check
+const checkAvailability = () => {
   availableSlots.value = Math.floor(Math.random() * 10) + 1;
   lastUpdate.value = new Date();
 };
@@ -481,7 +449,6 @@ const submitBooking = async () => {
 
     showSuccessModal.value = true;
 
-    // Reset form
     booking.value = {
       date: '',
       time: '',
@@ -491,7 +458,6 @@ const submitBooking = async () => {
       comment: ''
     };
 
-    // Update availability
     availableSlots.value -= 1;
   } catch (error) {
     console.error('Booking error:', error);
@@ -509,12 +475,8 @@ const submitReview = async () => {
       userName: props.user.displayName || props.user.email?.split('@')[0],
       rating: newReview.value.rating,
       comment: newReview.value.comment.trim()
-    });
-
-    // Reload reviews
-    reviews.value = await reviewsService.getByRestaurant(props.restaurantId);
-
-    // Reset form
+    });
+    reviews.value = await reviewsService.getByRestaurant(props.restaurantId);
     newReview.value = { rating: 0, comment: '' };
     showReviewForm.value = false;
 
@@ -539,9 +501,7 @@ const toggleFavorite = async () => {
   } catch (error) {
     console.error('Favorite error:', error);
   }
-};
-
-// Helpers
+};
 const getCategoryName = (category) => {
   const categories = {
     italian: 'Итальянская',
@@ -602,9 +562,7 @@ onUnmounted(() => {
   if (availabilityInterval) {
     clearInterval(availabilityInterval);
   }
-});
-
-// Watch for restaurant ID changes
+});
 watch(() => props.restaurantId, () => {
   if (props.restaurantId) {
     loadRestaurantDetails();

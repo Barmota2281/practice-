@@ -133,7 +133,7 @@ const loadRestaurants = async (append = false) => {
   try {
     const [sortBy, sortOrder] = filters.value.sortBy.split('-');
     const result = await restaurantsService.filter(filters.value, {
-      limit: 12,
+      limit: 8,
       lastDoc: append ? lastDoc.value : null,
       sortBy,
       sortOrder

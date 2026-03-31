@@ -11,7 +11,6 @@
       </button>
     </div>
 
-    <!-- Категория -->
     <div class="filter-group">
       <label class="filter-label">Категория</label>
       <select v-model="localFilters.category" @change="applyFilters" class="filter-select">
@@ -25,7 +24,6 @@
       </select>
     </div>
 
-    <!-- Рейтинг -->
     <div class="filter-group">
       <label class="filter-label">Минимальный рейтинг</label>
       <div class="rating-options">
@@ -40,7 +38,6 @@
       </div>
     </div>
 
-    <!-- Ценовой диапазон -->
     <div class="filter-group">
       <label class="filter-label">Ценовой диапазон</label>
       <div class="price-options">
@@ -55,7 +52,6 @@
       </div>
     </div>
 
-    <!-- Теги -->
     <div class="filter-group">
       <label class="filter-label">Особенности</label>
       <div class="tags-list">
@@ -75,7 +71,6 @@
       </div>
     </div>
 
-    <!-- Сортировка -->
     <div class="filter-group">
       <label class="filter-label">Сортировка</label>
       <select v-model="localFilters.sortBy" @change="applyFilters" class="filter-select">

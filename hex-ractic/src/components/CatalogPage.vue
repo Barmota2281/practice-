@@ -1,6 +1,6 @@
 <template>
   <div class="catalog-page">
-    <!-- Restaurant Details View -->
+    
     <RestaurantDetails
       v-if="showDetails && selectedRestaurantId"
       :restaurantId="selectedRestaurantId"
@@ -10,7 +10,6 @@
       @show-auth="showAuthModal = true"
     />
 
-    <!-- User Profile View -->
     <UserProfile
       v-else-if="showProfile && user"
       :user="user"
@@ -20,7 +19,6 @@
       @profile-updated="handleProfileUpdated"
     />
 
-    <!-- Bookings Page View -->
     <BookingsPage
       v-else-if="showBookings && user"
       :user="user"
@@ -28,23 +26,20 @@
       @view-restaurant="viewRestaurantFromProfile"
     />
 
-    <!-- Admin Panel View -->
     <AdminPanel
       v-else-if="showAdmin && isAdmin"
       :user="user"
       @close="showAdmin = false"
     />
 
-    <!-- Catalog View -->
     <template v-else>
-      <!-- Auth Modal -->
+      
       <AuthModal
         v-if="showAuthModal"
         @close="showAuthModal = false"
         @success="handleAuthSuccess"
       />
 
-      <!-- Edit Modal -->
       <RestaurantEditModal
         v-if="showEditModal"
         :restaurant="editingRestaurant"
@@ -52,7 +47,6 @@
         @success="handleEditSuccess"
       />
 
-      <!-- Header -->
       <header class="page-header">
         <div class="container">
           <div class="header-content">
@@ -75,10 +69,9 @@
         </div>
       </header>
 
-      <!-- Main Content -->
       <div class="container">
         <div class="content-wrapper">
-          <!-- Sidebar with Filters -->
+          
           <aside class="sidebar">
             <FiltersPanel
               :filters="filters"
@@ -86,9 +79,8 @@
             />
           </aside>
 
-          <!-- Main Content Area -->
           <main class="main-content">
-            <!-- Admin Panel -->
+            
             <div v-if="isAdmin" class="admin-panel">
               <h3>Панель администратора</h3>
               <button @click="openAddRestaurant" class="btn-add-restaurant">
@@ -96,20 +88,18 @@
               </button>
             </div>
 
-            <!-- Search Bar -->
             <SearchBar
               v-model="searchQuery"
               :results-count="restaurants.length"
               :show-results="!!searchQuery"
               @search="handleSearch"
             />
-            <!-- Loading State -->
+            
             <div v-if="loading && !restaurants.length" class="loading-state">
               <div class="spinner"></div>
               <p>Загрузка ресторанов...</p>
             </div>
 
-            <!-- Empty State -->
             <div v-else-if="!loading && !restaurants.length" class="empty-state">
               <div class="empty-icon"></div>
               <h3>Ничего не найдено</h3>
@@ -119,7 +109,6 @@
               </button>
             </div>
 
-            <!-- Restaurants Grid -->
             <div v-else class="restaurants-grid">
               <RestaurantCard
                 v-for="restaurant in restaurants"
@@ -133,7 +122,6 @@
               />
             </div>
 
-            <!-- Load More Button -->
             <div v-if="hasMore && !searchQuery" class="load-more-section">
               <button
                 @click="loadMore"
@@ -150,7 +138,6 @@
               </button>
             </div>
 
-            <!-- Results Count -->
             <div class="results-info" v-if="restaurants.length">
               <p>Показано ресторанов: {{ restaurants.length }}</p>
             </div>
@@ -226,7 +213,7 @@ const loadRestaurants = async (append = false) => {
     });
 
     const result = await restaurantsService.filter(filters.value, {
-      limit: 12,
+      limit: 8,
       lastDoc: append ? lastDoc.value : null,
       sortBy: sortBy,
       sortOrder: sortOrder
